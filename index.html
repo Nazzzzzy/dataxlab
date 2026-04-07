@@ -1,98 +1,261 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <title>Data X Lab — Regulatory Certification Experts</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="South Africa's leading agency for ICASA type approval, NRCS LOA, and regulatory certification." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="South Africa's leading agency for ICASA type approval, NRCS LOA, and regulatory certification."/>
+  <meta property="og:title" content="Data X Lab — Regulatory Certification Experts"/>
+  <meta property="og:description" content="South Africa's leading agency for ICASA type approval, NRCS LOA, and regulatory certification."/>
+  <meta property="og:type" content="website"/>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Data X Lab","telephone":"+27-79-701-0088","email":"sales@dataxlab.co.za","address":{"@type":"PostalAddress","addressCountry":"ZA"},"openingHours":"Mo-Fr 08:00-17:00","areaServed":["South Africa","Zambia","Namibia"]}</script>
   <style>
+    /* ═══════════════════════════════════════
+       DESIGN TOKENS — LIGHT IS DEFAULT
+    ═══════════════════════════════════════ */
     :root {
-      --navy: #04081a;
-      --navy2: #080f2a;
-      --navy3: #0d1638;
-      --blue: #1a6cf4;
-      --blue-light: #4b8ff8;
-      --cyan: #00d4ff;
-      --gold: #f4c542;
-      --white: #ffffff;
-      --muted: #6b7a9e;
-      --muted2: #96a3c2;
-      --border: rgba(255,255,255,0.07);
-      --border2: rgba(255,255,255,0.13);
-      --r: 12px;
-      --r2: 20px;
-      --r3: 28px;
+      --blue:        #1a6cf4;
+      --blue-light:  #4b8ff8;
+      --blue-dim:    rgba(26,108,244,.1);
+      --cyan:        #00b8d9;
+      --cyan-dim:    rgba(0,184,217,.12);
+      --gold:        #e8a500;
+      --green:       #00a86b;
+      --red:         #e03e3e;
+
+      /* LIGHT THEME */
+      --bg:          #f5f6fa;
+      --bg2:         #ffffff;
+      --bg3:         #eef0f7;
+      --surface:     #ffffff;
+      --surface2:    #f0f2fa;
+      --border:      rgba(0,0,0,.09);
+      --border2:     rgba(0,0,0,.14);
+      --text:        #0d1235;
+      --text2:       #3a4068;
+      --muted:       #7a84a8;
+      --muted2:      #9da5c8;
+      --nav-bg:      rgba(255,255,255,.92);
+      --topbar-bg:   #0d1235;
+      --topbar-text: rgba(255,255,255,.7);
+      --hero-bg1:    rgba(26,108,244,.06);
+      --hero-bg2:    rgba(0,184,217,.04);
+      --stat-bg:     #ffffff;
+      --card-hover:  rgba(26,108,244,.04);
+      --shadow-sm:   0 1px 4px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.05);
+      --shadow-md:   0 4px 24px rgba(0,0,0,.09),0 1px 4px rgba(0,0,0,.05);
+      --shadow-lg:   0 12px 48px rgba(0,0,0,.12),0 4px 16px rgba(0,0,0,.06);
+      --r:           12px;
+      --r2:          18px;
+      --r3:          24px;
     }
+
+    [data-theme="dark"] {
+      --bg:          #04081a;
+      --bg2:         #080f2a;
+      --bg3:         #0d1638;
+      --surface:     rgba(255,255,255,.04);
+      --surface2:    rgba(255,255,255,.025);
+      --border:      rgba(255,255,255,.07);
+      --border2:     rgba(255,255,255,.13);
+      --text:        #ffffff;
+      --text2:       #c8d0ee;
+      --muted:       #6b7a9e;
+      --muted2:      #96a3c2;
+      --nav-bg:      rgba(4,8,26,.9);
+      --topbar-bg:   rgba(4,8,26,.98);
+      --topbar-text: rgba(255,255,255,.6);
+      --hero-bg1:    rgba(26,108,244,.13);
+      --hero-bg2:    rgba(0,184,217,.06);
+      --stat-bg:     rgba(255,255,255,.025);
+      --card-hover:  rgba(26,108,244,.06);
+      --shadow-sm:   0 1px 4px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.2);
+      --shadow-md:   0 4px 24px rgba(0,0,0,.4);
+      --shadow-lg:   0 12px 48px rgba(0,0,0,.5);
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
+    html { scroll-behavior: smooth; font-size: 16px; scroll-padding-top: 90px; }
+
     body {
-      font-family: 'Outfit', sans-serif;
-      background: var(--navy);
-      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
       overflow-x: hidden;
       line-height: 1.6;
+      transition: background .3s, color .3s;
     }
-    a { text-decoration: none; color: inherit; }
 
-    /* TOPBAR */
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; }
+    input, select, textarea { font-family: inherit; }
+
+    /* ═══════ PAGE SYSTEM ═══════ */
+    .page { display: none; min-height: 100vh; }
+    .page.active { display: block; }
+
+    /* ═══════ TOPBAR ═══════ */
     .topbar {
-      background: rgba(4,8,26,0.98);
-      border-bottom: 1px solid var(--border);
-      padding: 9px 0;
+      background: var(--topbar-bg);
+      padding: 8px 0;
+      transition: background .3s;
     }
     .topbar-wrap {
-      max-width: 1240px; margin: 0 auto; padding: 0 32px;
+      max-width: 1260px; margin: 0 auto; padding: 0 32px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
-    .topbar-social { display: flex; gap: 8px; }
+    .topbar-social { display: flex; gap: 6px; }
     .topbar-social a {
-      width: 28px; height: 28px; border-radius: 6px;
-      border: 1px solid var(--border2);
+      width: 26px; height: 26px; border-radius: 6px;
+      border: 1px solid rgba(255,255,255,.15);
       display: flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 600; color: var(--muted2);
+      font-size: 11px; font-weight: 700; color: rgba(255,255,255,.5);
       transition: all .2s;
     }
-    .topbar-social a:hover { color: var(--cyan); border-color: rgba(0,212,255,.3); }
-    .topbar-contact { display: flex; gap: 24px; font-size: 12.5px; color: var(--muted); }
-    .topbar-contact span { display: flex; align-items: center; gap: 6px; }
-    .dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(0,212,255,.5); flex-shrink: 0; }
+    .topbar-social a:hover { color: #fff; border-color: rgba(255,255,255,.4); }
+    .topbar-contact { display: flex; gap: 20px; font-size: 12px; color: var(--topbar-text); flex-wrap: wrap; }
+    .topbar-contact span { display: flex; align-items: center; gap: 5px; }
+    .topbar-contact a { color: inherit; }
+    .topbar-contact a:hover { color: #fff; }
+    .tdot { width: 4px; height: 4px; border-radius: 50%; background: var(--cyan); flex-shrink: 0; }
 
-    /* NAV */
+    /* ═══════ NAV ═══════ */
     nav {
       position: sticky; top: 0; z-index: 300;
-      background: rgba(4,8,26,0.88);
+      background: var(--nav-bg);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
       border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: background .3s, border-color .3s;
     }
     .nav-wrap {
-      max-width: 1240px; margin: 0 auto; padding: 0 32px;
-      height: 70px; display: flex; align-items: center; justify-content: space-between;
+      max-width: 1260px; margin: 0 auto; padding: 0 32px;
+      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .logo-mark { display: flex; align-items: center; gap: 10px; }
+    .logo-mark { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .logo-icon {
       width: 34px; height: 34px;
       background: linear-gradient(135deg, var(--blue), var(--cyan));
       border-radius: 9px;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 14px; color: var(--white);
+      font-weight: 800; font-size: 13px; color: #fff; letter-spacing: -.5px;
+      box-shadow: 0 4px 12px rgba(26,108,244,.3);
     }
-    .logo-text { font-weight: 700; font-size: 18px; letter-spacing: -0.3px; }
-    .logo-text span { color: var(--cyan); }
+    .logo-text { font-weight: 700; font-size: 17px; letter-spacing: -.4px; color: var(--text); }
+    .logo-text span { color: var(--blue); }
+
     .nav-links { list-style: none; display: flex; gap: 2px; align-items: center; }
-    .nav-links a { font-size: 14px; font-weight: 500; color: var(--muted2); padding: 8px 14px; border-radius: 8px; transition: all .18s; }
-    .nav-links a:hover { color: var(--white); background: rgba(255,255,255,.06); }
+    .nav-links button {
+      font-size: 13.5px; font-weight: 500; color: var(--muted);
+      padding: 7px 13px; border-radius: 8px;
+      background: none; border: none;
+      transition: all .18s; white-space: nowrap;
+    }
+    .nav-links button:hover { color: var(--text); background: var(--surface2); }
+    .nav-links button.active-nav { color: var(--blue); background: var(--blue-dim); font-weight: 600; }
+
     .nav-cta {
       background: linear-gradient(135deg, var(--blue), var(--blue-light)) !important;
-      color: var(--white) !important; border-radius: 9px !important;
-      padding: 9px 20px !important; font-weight: 600 !important;
+      color: #fff !important; border-radius: 9px !important;
+      padding: 8px 18px !important; font-weight: 600 !important;
+      box-shadow: 0 3px 12px rgba(26,108,244,.3) !important;
     }
-    .nav-cta:hover { opacity: .85; background: linear-gradient(135deg, var(--blue), var(--blue-light)) !important; }
+    .nav-cta:hover { opacity: .88 !important; transform: translateY(-1px); }
 
-    /* HERO */
+    /* Theme toggle */
+    .theme-toggle {
+      width: 40px; height: 22px; border-radius: 11px;
+      background: var(--border2); border: none;
+      position: relative; transition: background .3s; flex-shrink: 0;
+      cursor: pointer;
+    }
+    [data-theme="dark"] .theme-toggle { background: var(--blue); }
+    .theme-toggle::after {
+      content: ''; position: absolute;
+      width: 16px; height: 16px; border-radius: 50%; background: #fff;
+      top: 3px; left: 3px; transition: transform .3s;
+      box-shadow: 0 1px 4px rgba(0,0,0,.2);
+    }
+    [data-theme="dark"] .theme-toggle::after { transform: translateX(18px); }
+    .toggle-wrap { display: flex; align-items: center; gap: 7px; }
+    .toggle-label { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+
+    /* User indicator */
+    .nav-user-btn {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface2) !important; border-radius: 9px !important;
+      padding: 7px 12px !important; border: 1px solid var(--border2) !important;
+      color: var(--text) !important; font-weight: 500 !important; font-size: 13px !important;
+    }
+    .nav-user-avatar {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; color: #fff;
+    }
+
+    /* Notification dot */
+    .notif-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--cyan); display: none;
+      position: absolute; top: 4px; right: 4px;
+      border: 2px solid var(--nav-bg);
+    }
+    .nav-tracker-wrap { position: relative; }
+
+    /* Mobile */
+    .mobile-btn {
+      display: none; background: none;
+      border: 1px solid var(--border2); color: var(--muted);
+      width: 38px; height: 38px; border-radius: 8px;
+      align-items: center; justify-content: center; font-size: 17px;
+    }
+    .mobile-menu {
+      display: none; position: fixed;
+      top: 68px; left: 0; right: 0; z-index: 290;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px 20px;
+      flex-direction: column; gap: 3px;
+      box-shadow: var(--shadow-md);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu button {
+      padding: 11px 14px; color: var(--muted); font-size: 14.5px;
+      font-weight: 500; border-radius: 8px; background: none; border: none;
+      text-align: left; transition: all .18s;
+    }
+    .mobile-menu button:hover { color: var(--text); background: var(--surface2); }
+    .mobile-divider { height: 1px; background: var(--border); margin: 6px 0; }
+
+    /* ═══════ BUTTONS ═══════ */
+    .btn-solid {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      color: #fff; font-size: 14.5px; font-weight: 600;
+      padding: 13px 24px; border-radius: 11px; border: none;
+      box-shadow: 0 4px 20px rgba(26,108,244,.35);
+      transition: transform .2s, box-shadow .2s, opacity .2s;
+    }
+    .btn-solid:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(26,108,244,.5); }
+    .btn-solid:active { transform: translateY(0); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--text2); font-size: 14.5px; font-weight: 500;
+      padding: 12px 22px; border-radius: 11px;
+      border: 1.5px solid var(--border2); background: none;
+      transition: all .2s;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--blue); background: var(--blue-dim); }
+    .btn-arrow { transition: transform .2s; display: inline-block; }
+    .btn-solid:hover .btn-arrow, .btn-ghost:hover .btn-arrow { transform: translateX(4px); }
+
+    /* ═══════ HERO ═══════ */
     .hero {
       min-height: 100vh; display: flex; align-items: center;
       position: relative; overflow: hidden; padding: 100px 32px 80px;
@@ -100,628 +263,1827 @@
     .hero-bg {
       position: absolute; inset: 0; pointer-events: none;
       background:
-        radial-gradient(ellipse 70% 55% at 65% 45%, rgba(26,108,244,.14) 0%, transparent 65%),
-        radial-gradient(ellipse 40% 40% at 80% 15%, rgba(0,212,255,.07) 0%, transparent 60%),
-        radial-gradient(ellipse 35% 35% at 10% 80%, rgba(26,108,244,.06) 0%, transparent 60%),
-        linear-gradient(180deg, #04081a 0%, #070e24 100%);
+        radial-gradient(ellipse 60% 50% at 65% 45%, var(--hero-bg1) 0%, transparent 65%),
+        radial-gradient(ellipse 35% 35% at 85% 15%, var(--hero-bg2) 0%, transparent 60%),
+        radial-gradient(ellipse 30% 30% at 10% 80%, var(--hero-bg1) 0%, transparent 60%);
+      transition: background .3s;
     }
     .hero-grid {
       position: absolute; inset: 0; pointer-events: none;
       background-image:
-        linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
       background-size: 72px 72px;
       mask-image: radial-gradient(ellipse 90% 90% at 50% 40%, black 20%, transparent 80%);
+      opacity: .5;
     }
     .hero-wrap {
-      max-width: 1240px; margin: 0 auto; width: 100%;
+      max-width: 1260px; margin: 0 auto; width: 100%;
       display: grid; grid-template-columns: 1fr 1fr;
       gap: 80px; align-items: center; position: relative; z-index: 2;
     }
     .hero-pill {
-      display: inline-flex; align-items: center; gap: 10px;
-      border: 1px solid rgba(0,212,255,.2); background: rgba(0,212,255,.06);
-      border-radius: 100px; padding: 6px 14px 6px 8px; margin-bottom: 28px;
+      display: inline-flex; align-items: center; gap: 9px;
+      border: 1.5px solid rgba(26,108,244,.25); background: var(--blue-dim);
+      border-radius: 100px; padding: 5px 14px 5px 7px; margin-bottom: 24px;
     }
     .hero-pill-dot {
-      width: 22px; height: 22px;
+      width: 20px; height: 20px;
       background: linear-gradient(135deg, var(--blue), var(--cyan));
       border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      font-size: 10px; font-weight: 700;
+      font-size: 9px; font-weight: 800; color: #fff;
     }
-    .hero-pill span { font-size: 12.5px; font-weight: 500; color: var(--cyan); letter-spacing: .04em; }
+    .hero-pill span { font-size: 12px; font-weight: 600; color: var(--blue); letter-spacing: .03em; }
     .hero h1 {
       font-family: 'Instrument Serif', serif;
-      font-size: clamp(44px, 5.5vw, 72px);
-      font-weight: 400; line-height: 1.05; letter-spacing: -1.5px; margin-bottom: 28px;
+      font-size: clamp(42px, 5.5vw, 70px);
+      font-weight: 400; line-height: 1.06; letter-spacing: -1.5px; margin-bottom: 24px;
+      color: var(--text);
     }
     .hero h1 em {
       font-style: italic;
       background: linear-gradient(120deg, var(--blue-light), var(--cyan));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
-    .hero-sub { font-size: 17px; font-weight: 300; color: rgba(255,255,255,.6); line-height: 1.75; margin-bottom: 40px; max-width: 430px; }
-    .hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-    .btn-solid {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: linear-gradient(135deg, var(--blue), var(--blue-light));
-      color: var(--white); font-size: 15px; font-weight: 600;
-      padding: 14px 26px; border-radius: 11px;
-      box-shadow: 0 6px 32px rgba(26,108,244,.4);
-      transition: transform .22s, box-shadow .22s;
-    }
-    .btn-solid:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(26,108,244,.55); }
-    .btn-ghost {
-      display: inline-flex; align-items: center; gap: 8px;
-      color: rgba(255,255,255,.75); font-size: 15px; font-weight: 500;
-      padding: 14px 24px; border-radius: 11px; border: 1px solid var(--border2); transition: all .2s;
-    }
-    .btn-ghost:hover { color: var(--white); border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.05); }
-    .btn-arrow { font-size: 16px; transition: transform .2s; }
-    .btn-solid:hover .btn-arrow, .btn-ghost:hover .btn-arrow { transform: translateX(4px); }
+    .hero-sub { font-size: 16.5px; font-weight: 300; color: var(--muted); line-height: 1.8; margin-bottom: 36px; max-width: 420px; }
+    .hero-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 
-    /* Hero visual */
+    /* hero visual */
     .hero-visual { animation: breathe 7s ease-in-out infinite; }
-    @keyframes breathe { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+    @keyframes breathe { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
     .cert-panel {
-      background: rgba(255,255,255,.04); border: 1px solid var(--border2);
-      border-radius: var(--r3); padding: 28px; backdrop-filter: blur(30px);
+      background: var(--surface);
+      border: 1.5px solid var(--border2);
+      border-radius: var(--r3);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(20px);
+      transition: background .3s, border-color .3s;
     }
-    .cert-panel-header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+    .cert-panel-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
     .cert-panel-icon {
-      width: 44px; height: 44px; border-radius: 12px;
+      width: 42px; height: 42px; border-radius: 11px;
       background: linear-gradient(135deg, var(--blue), var(--cyan));
-      display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
     }
-    .cert-panel-title { font-size: 17px; font-weight: 600; }
-    .cert-panel-sub { font-size: 12px; color: var(--muted2); margin-top: 2px; }
+    .cert-panel-title { font-size: 15px; font-weight: 700; color: var(--text); }
+    .cert-panel-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     .cert-row {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 0; border-bottom: 1px solid var(--border);
+      padding: 11px 0; border-bottom: 1px solid var(--border);
     }
     .cert-row:last-of-type { border-bottom: none; }
-    .cert-row-left { font-size: 13.5px; color: rgba(255,255,255,.75); }
-    .badge { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 100px; white-space: nowrap; }
-    .badge-green { background: rgba(0,210,130,.12); color: #00d282; border: 1px solid rgba(0,210,130,.2); }
-    .badge-blue { background: rgba(26,108,244,.15); color: var(--blue-light); border: 1px solid rgba(26,108,244,.25); }
-    .badge-gold { background: rgba(244,197,66,.12); color: var(--gold); border: 1px solid rgba(244,197,66,.2); }
-    .mini-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
-    .mini-card { background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: var(--r); padding: 14px; }
+    .cert-row-left { font-size: 13px; color: var(--text2); }
+    .badge {
+      font-size: 10.5px; font-weight: 700; padding: 3px 9px;
+      border-radius: 100px; white-space: nowrap; letter-spacing: .03em;
+    }
+    .badge-green { background: rgba(0,168,107,.1); color: var(--green); border: 1px solid rgba(0,168,107,.2); }
+    .badge-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(26,108,244,.2); }
+    .badge-gold { background: rgba(232,165,0,.1); color: var(--gold); border: 1px solid rgba(232,165,0,.2); }
+    .badge-red { background: rgba(224,62,62,.1); color: var(--red); border: 1px solid rgba(224,62,62,.2); }
+    .badge-purple { background: rgba(150,100,255,.1); color: #9b59b6; border: 1px solid rgba(150,100,255,.2); }
+    .badge-muted { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
+    .mini-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .mini-card {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 13px;
+      transition: background .3s;
+    }
     .mini-card-num {
-      font-size: 22px; font-weight: 700;
-      background: linear-gradient(135deg, var(--blue-light), var(--cyan));
+      font-size: 21px; font-weight: 700;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
-    .mini-card-label { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .mini-card-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    /* MARQUEE */
+    /* ═══════ MARQUEE ═══════ */
     .clients-strip {
       border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      padding: 22px 0; overflow: hidden; background: rgba(255,255,255,.015);
+      padding: 20px 0; overflow: hidden; background: var(--surface2);
+      transition: background .3s;
     }
-    .marquee-track { display: flex; gap: 0; width: max-content; animation: marquee 28s linear infinite; }
+    .marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
     @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
     .marquee-item {
-      padding: 0 40px; font-size: 13px; font-weight: 600; letter-spacing: .05em;
-      color: var(--muted); white-space: nowrap; display: flex; align-items: center; gap: 16px;
+      padding: 0 38px; font-size: 12.5px; font-weight: 700; letter-spacing: .07em;
+      color: var(--muted); white-space: nowrap; display: flex; align-items: center; gap: 14px;
+      text-transform: uppercase;
     }
-    .marquee-item::after { content:'·'; color: var(--border2); font-size: 20px; }
+    .marquee-item::after { content:'·'; color: var(--border2); font-size: 18px; }
 
-    /* STATS */
-    .stats-section { padding: 80px 32px; }
-    .stats-wrap { max-width: 1240px; margin: 0 auto; }
+    /* ═══════ STATS ═══════ */
+    .stats-section { padding: 72px 32px; }
+    .stats-wrap { max-width: 1260px; margin: 0 auto; }
     .stats-grid {
       display: grid; grid-template-columns: repeat(4,1fr);
-      border: 1px solid var(--border2); border-radius: var(--r3);
-      overflow: hidden; background: rgba(255,255,255,.025);
+      border: 1.5px solid var(--border2); border-radius: var(--r3);
+      overflow: hidden; background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      transition: background .3s, border-color .3s;
     }
-    .stat-cell { padding: 40px 36px; border-right: 1px solid var(--border); position: relative; }
+    .stat-cell { padding: 36px 32px; border-right: 1px solid var(--border); position: relative; transition: background .2s; }
     .stat-cell:last-child { border-right: none; }
+    .stat-cell:hover { background: var(--card-hover); }
     .stat-cell::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      content:''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
       background: linear-gradient(90deg, transparent, var(--blue), transparent);
       opacity: 0; transition: opacity .3s;
     }
     .stat-cell:hover::before { opacity: 1; }
     .stat-num {
-      font-family: 'Instrument Serif', serif; font-size: 54px; font-weight: 400; line-height: 1;
-      background: linear-gradient(135deg, var(--white) 40%, var(--muted2));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      font-family: 'Instrument Serif', serif; font-size: 52px;
+      font-weight: 400; line-height: 1; color: var(--text);
     }
-    .stat-unit { font-size: 28px; color: var(--cyan); }
-    .stat-label { font-size: 14px; color: var(--muted); margin-top: 8px; font-weight: 400; }
-    .stat-desc { font-size: 12px; color: rgba(255,255,255,.3); margin-top: 4px; }
+    .stat-unit { font-size: 26px; color: var(--blue); }
+    .stat-label { font-size: 13.5px; color: var(--muted); margin-top: 8px; font-weight: 500; }
+    .stat-desc { font-size: 11.5px; color: var(--muted2); margin-top: 3px; }
 
-    /* SECTION HELPERS */
+    /* ═══════ SECTION HELPERS ═══════ */
     .section-tag {
       display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
-      color: var(--cyan); margin-bottom: 18px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 16px;
     }
-    .section-tag::before { content: ''; width: 20px; height: 1.5px; background: var(--cyan); flex-shrink: 0; }
+    .section-tag::before { content:''; width: 18px; height: 1.5px; background: var(--blue); }
     .section-title {
       font-family: 'Instrument Serif', serif;
-      font-size: clamp(34px, 4vw, 52px); font-weight: 400; letter-spacing: -1px; line-height: 1.1; margin-bottom: 18px;
+      font-size: clamp(32px, 4vw, 50px); font-weight: 400;
+      letter-spacing: -1px; line-height: 1.1; margin-bottom: 16px; color: var(--text);
     }
-    .section-title em { font-style: italic; color: var(--cyan); }
-    .section-body { font-size: 17px; font-weight: 300; color: rgba(255,255,255,.55); line-height: 1.75; max-width: 560px; }
+    .section-title em { font-style: italic; color: var(--blue); }
+    .section-body { font-size: 16.5px; font-weight: 300; color: var(--muted); line-height: 1.8; max-width: 540px; }
 
-    /* SERVICES */
-    #services { padding: 100px 32px; }
-    .services-wrap { max-width: 1240px; margin: 0 auto; }
-    .services-header { margin-bottom: 64px; }
+    /* ═══════ SERVICES ═══════ */
+    #services { padding: 96px 32px; }
+    .services-wrap { max-width: 1260px; margin: 0 auto; }
+    .services-header { margin-bottom: 56px; }
     .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
     .svc {
-      background: rgba(255,255,255,.03); border: 1px solid var(--border);
-      border-radius: var(--r2); padding: 28px; transition: all .28s; position: relative; overflow: hidden;
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--r2); padding: 28px;
+      transition: all .28s; position: relative; overflow: hidden;
+      box-shadow: var(--shadow-sm);
     }
-    .svc::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(26,108,244,.08), rgba(0,212,255,.04));
-      opacity: 0; transition: opacity .28s; border-radius: inherit;
+    .svc:hover {
+      border-color: var(--blue); transform: translateY(-4px);
+      box-shadow: var(--shadow-md), 0 0 0 3px var(--blue-dim);
     }
-    .svc:hover { border-color: rgba(26,108,244,.4); transform: translateY(-4px); }
-    .svc:hover::after { opacity: 1; }
-    .svc-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
-    .svc-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; position: relative; z-index: 1; }
-    .svc-icon-blue { background: rgba(26,108,244,.18); border: 1px solid rgba(26,108,244,.25); }
-    .svc-icon-cyan { background: rgba(0,212,255,.12); border: 1px solid rgba(0,212,255,.2); }
-    .svc-icon-gold { background: rgba(244,197,66,.1); border: 1px solid rgba(244,197,66,.18); }
-    .svc h4 { font-size: 16px; font-weight: 600; margin-bottom: 2px; position: relative; z-index: 1; }
-    .svc-tag { font-size: 11px; color: var(--muted); }
-    .svc p { font-size: 13.5px; color: var(--muted2); line-height: 1.7; position: relative; z-index: 1; }
+    .svc-head { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 14px; }
+    .svc-icon { width: 44px; height: 44px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; }
+    .svc-icon-blue { background: var(--blue-dim); border: 1px solid rgba(26,108,244,.2); }
+    .svc-icon-cyan { background: var(--cyan-dim); border: 1px solid rgba(0,184,217,.2); }
+    .svc-icon-gold { background: rgba(232,165,0,.08); border: 1px solid rgba(232,165,0,.18); }
+    .svc h4 { font-size: 15.5px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .svc-tag { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .svc p { font-size: 13.5px; color: var(--muted); line-height: 1.75; }
 
-    /* HOW IT WORKS */
-    #how { padding: 100px 32px; background: rgba(255,255,255,.015); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .how-wrap { max-width: 1240px; margin: 0 auto; }
-    .how-header { text-align: center; margin-bottom: 64px; }
+    /* ═══════ HOW ═══════ */
+    #how {
+      padding: 96px 32px;
+      background: var(--surface2);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      transition: background .3s;
+    }
+    .how-wrap { max-width: 1260px; margin: 0 auto; }
+    .how-header { text-align: center; margin-bottom: 56px; }
     .how-header .section-tag { justify-content: center; }
     .how-header .section-body { margin: 0 auto; }
     .steps-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; position: relative; }
     .steps-row::before {
-      content: ''; position: absolute; top: 27px; left: 12.5%; right: 12.5%; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--border2) 20%, var(--border2) 80%, transparent); z-index: 0;
+      content:''; position: absolute; top: 25px; left: 12.5%; right: 12.5%; height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--border2) 20%, var(--border2) 80%, transparent);
     }
-    .step { text-align: center; padding: 0 20px; position: relative; z-index: 1; }
+    .step { text-align: center; padding: 0 18px; position: relative; z-index: 1; }
     .step-num {
-      width: 54px; height: 54px; border-radius: 50%;
-      background: var(--navy2); border: 1px solid var(--border2);
+      width: 50px; height: 50px; border-radius: 50%;
+      background: var(--surface); border: 1.5px solid var(--border2);
       display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 20px;
-      font-family: 'Instrument Serif', serif; font-size: 22px; transition: all .25s;
+      margin: 0 auto 18px;
+      font-family: 'Instrument Serif', serif; font-size: 20px;
+      color: var(--text); transition: all .25s; box-shadow: var(--shadow-sm);
     }
-    .step:hover .step-num { background: linear-gradient(135deg, var(--blue), var(--cyan)); border-color: transparent; box-shadow: 0 0 30px rgba(26,108,244,.4); }
-    .step h4 { font-size: 16px; font-weight: 600; margin-bottom: 10px; }
-    .step p { font-size: 13.5px; color: var(--muted2); line-height: 1.65; }
+    .step:hover .step-num { background: linear-gradient(135deg, var(--blue), var(--cyan)); border-color: transparent; color: #fff; box-shadow: 0 0 24px rgba(26,108,244,.4); }
+    .step h4 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .step p { font-size: 13px; color: var(--muted); line-height: 1.65; }
 
-    /* ABOUT */
-    #about { padding: 100px 32px; }
-    .about-wrap { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-    .about-card { background: rgba(255,255,255,.03); border: 1px solid var(--border2); border-radius: var(--r3); padding: 40px; position: relative; overflow: hidden; }
-    .about-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 180px; background: linear-gradient(180deg, rgba(26,108,244,.1), transparent); pointer-events: none; }
-    .about-card-top { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 28px; position: relative; }
+    /* ═══════ ABOUT ═══════ */
+    #about { padding: 96px 32px; }
+    .about-wrap { max-width: 1260px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .about-card {
+      background: var(--surface); border: 1.5px solid var(--border2);
+      border-radius: var(--r3); padding: 36px; position: relative; overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: background .3s, border-color .3s;
+    }
+    .about-card::before {
+      content:''; position: absolute; top: 0; left: 0; right: 0; height: 160px;
+      background: linear-gradient(180deg, var(--blue-dim), transparent); pointer-events: none;
+    }
+    .about-card-top { display: flex; gap: 13px; align-items: flex-start; margin-bottom: 24px; position: relative; }
     .about-logo-big {
-      width: 52px; height: 52px; border-radius: 14px;
+      width: 48px; height: 48px; border-radius: 13px;
       background: linear-gradient(135deg, var(--blue), var(--cyan));
       display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 18px; flex-shrink: 0;
+      font-weight: 800; font-size: 16px; color: #fff; flex-shrink: 0;
     }
-    .about-card-top h3 { font-size: 20px; font-weight: 600; line-height: 1.2; }
+    .about-card-top h3 { font-size: 19px; font-weight: 700; color: var(--text); line-height: 1.2; }
     .about-card-top small { font-size: 12px; color: var(--muted); margin-top: 3px; display: block; }
-    .about-divider { height: 1px; background: var(--border); margin: 0 0 24px; }
-    .about-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .about-mini-stat { background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: var(--r); padding: 16px; }
-    .about-mini-stat-n { font-family: 'Instrument Serif', serif; font-size: 30px; color: var(--cyan); line-height: 1; }
-    .about-mini-stat-l { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .about-quote { margin-top: 24px; padding: 16px 20px; background: rgba(26,108,244,.08); border-radius: var(--r); border-left: 2px solid var(--blue); font-size: 13.5px; color: rgba(255,255,255,.7); line-height: 1.65; font-style: italic; }
-    .check-list { list-style: none; display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
-    .check-list li { display: flex; gap: 14px; align-items: flex-start; font-size: 15px; font-weight: 400; color: rgba(255,255,255,.8); }
-    .check-icon { width: 24px; height: 24px; border-radius: 7px; background: linear-gradient(135deg, var(--blue), var(--cyan)); display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 1px; }
+    .about-divider { height: 1px; background: var(--border); margin: 0 0 20px; }
+    .about-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .about-mini-stat { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r); padding: 14px; transition: background .3s; }
+    .about-mini-stat-n { font-family: 'Instrument Serif', serif; font-size: 28px; color: var(--blue); line-height: 1; }
+    .about-mini-stat-l { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+    .about-quote {
+      margin-top: 20px; padding: 14px 18px;
+      background: var(--blue-dim); border-radius: var(--r);
+      border-left: 3px solid var(--blue);
+      font-size: 13px; color: var(--text2); line-height: 1.65; font-style: italic;
+    }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+    .check-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; color: var(--text2); }
+    .check-icon {
+      width: 22px; height: 22px; border-radius: 6px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 800; color: #fff; flex-shrink: 0; margin-top: 2px;
+    }
 
-    /* CTA */
-    .cta-section { padding: 110px 32px; background: linear-gradient(180deg, rgba(26,108,244,.08) 0%, transparent 100%); border-top: 1px solid rgba(26,108,244,.15); position: relative; overflow: hidden; }
-    .cta-section::before { content: ''; position: absolute; left: 50%; top: -120px; transform: translateX(-50%); width: 600px; height: 300px; background: radial-gradient(ellipse, rgba(26,108,244,.12) 0%, transparent 70%); pointer-events: none; }
-    .cta-wrap { max-width: 680px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
-    .cta-wrap h2 { font-family: 'Instrument Serif', serif; font-size: clamp(36px, 4vw, 54px); font-weight: 400; letter-spacing: -1px; line-height: 1.1; margin-bottom: 20px; }
-    .cta-wrap p { font-size: 17px; color: rgba(255,255,255,.55); font-weight: 300; margin-bottom: 44px; line-height: 1.7; }
-    .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    /* ═══════ CTA ═══════ */
+    .cta-section {
+      padding: 100px 32px;
+      background: linear-gradient(180deg, var(--blue-dim) 0%, transparent 100%);
+      border-top: 1px solid rgba(26,108,244,.15);
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content:''; position: absolute; left: 50%; top: -80px; transform: translateX(-50%);
+      width: 500px; height: 300px;
+      background: radial-gradient(ellipse, rgba(26,108,244,.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-wrap { max-width: 640px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+    .cta-wrap h2 { font-family: 'Instrument Serif', serif; font-size: clamp(34px,4vw,52px); font-weight: 400; letter-spacing: -1px; line-height: 1.1; margin-bottom: 16px; color: var(--text); }
+    .cta-wrap p { font-size: 16.5px; color: var(--muted); font-weight: 300; margin-bottom: 40px; line-height: 1.75; }
+    .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
-    /* FOOTER */
-    footer { background: #020612; border-top: 1px solid var(--border); padding: 64px 32px 36px; }
-    .footer-wrap { max-width: 1240px; margin: 0 auto; }
-    .footer-grid { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
-    .footer-brand-desc { font-size: 14px; color: var(--muted); line-height: 1.75; margin-top: 16px; max-width: 280px; font-weight: 300; }
-    .footer-col h6 { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 20px; }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
-    .footer-col ul li a { font-size: 14px; color: var(--muted); transition: color .18s; font-weight: 300; }
-    .footer-col ul li a:hover { color: var(--white); }
-    .footer-bottom { border-top: 1px solid var(--border); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .footer-bottom p { font-size: 13px; color: var(--muted); }
-    .footer-socials { display: flex; gap: 8px; }
-    .footer-socials a { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); color: var(--muted); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; transition: all .2s; }
-    .footer-socials a:hover { border-color: var(--blue-light); color: var(--blue-light); background: rgba(26,108,244,.08); }
+    /* ═══════ PAGE SECTION WRAPPER ═══════ */
+    .page-section { padding: 72px 32px; min-height: 80vh; }
+    .page-header { text-align: center; max-width: 680px; margin: 0 auto 56px; }
+    .page-header .section-tag { justify-content: center; }
 
-    /* REVEAL */
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+    /* ═══════ PRICING ═══════ */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; max-width: 1080px; margin: 0 auto; }
+    .pricing-card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--r2); padding: 32px 26px;
+      position: relative; overflow: hidden; transition: all .28s;
+      box-shadow: var(--shadow-sm);
+    }
+    .pricing-card:hover { transform: translateY(-5px); border-color: var(--blue); box-shadow: var(--shadow-md); }
+    .pricing-card.featured {
+      background: linear-gradient(160deg, var(--blue-dim), var(--cyan-dim));
+      border-color: var(--blue);
+      box-shadow: var(--shadow-md), 0 0 0 1px var(--blue-dim);
+    }
+    .pricing-card.featured::before {
+      content:'Most Popular'; position: absolute; top: 0; right: 0;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: .05em;
+      padding: 5px 16px 5px 12px; border-radius: 0 var(--r2) 0 var(--r);
+    }
+    .pricing-tier { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+    .pricing-name { font-family: 'Instrument Serif', serif; font-size: 26px; color: var(--text); margin-bottom: 8px; }
+    .pricing-desc { font-size: 13.5px; color: var(--muted); margin-bottom: 24px; line-height: 1.65; }
+    .pricing-price { font-size: 13px; color: var(--muted); margin-bottom: 24px; padding: 14px; background: var(--surface2); border-radius: var(--r); border: 1px solid var(--border); transition: background .3s; }
+    .pricing-price strong { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .pricing-price em { color: var(--blue); font-style: normal; font-weight: 700; font-size: 20px; }
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .pricing-features li { display: flex; gap: 9px; align-items: flex-start; font-size: 13.5px; color: var(--text2); }
+    .pricing-features li::before { content:'✓'; color: var(--blue); font-weight: 800; flex-shrink: 0; font-size: 12px; margin-top: 2px; }
+    .pricing-cta { width: 100%; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 600; transition: all .2s; }
+
+    /* ═══════ CONTACT ═══════ */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; max-width: 1080px; margin: 0 auto; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 14px; }
+    .contact-info-card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--r2); padding: 20px;
+      box-shadow: var(--shadow-sm); transition: all .2s;
+    }
+    .contact-info-card:hover { border-color: var(--blue); }
+    .contact-info-card h4 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+    .contact-info-card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+    .contact-info-card a { color: var(--blue); }
+    .contact-form-card {
+      background: var(--surface); border: 1.5px solid var(--border2);
+      border-radius: var(--r3); padding: 36px;
+      box-shadow: var(--shadow-md); transition: background .3s, border-color .3s;
+    }
+    .contact-form-card h3 { font-family: 'Instrument Serif', serif; font-size: 26px; color: var(--text); margin-bottom: 6px; }
+    .contact-form-card > p { font-size: 13.5px; color: var(--muted); margin-bottom: 24px; }
+
+    /* Form elements */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group label { font-size: 12.5px; font-weight: 600; color: var(--text2); letter-spacing: .02em; }
+    .form-group input, .form-group select, .form-group textarea {
+      background: var(--surface2); border: 1.5px solid var(--border2);
+      border-radius: 10px; padding: 11px 14px; color: var(--text);
+      font-size: 14px; transition: border-color .2s, background .2s;
+      outline: none; width: 100%;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--blue); background: var(--blue-dim);
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted2); }
+    .form-group select option { background: var(--bg2); color: var(--text); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-success { display: none; text-align: center; padding: 40px 20px; }
+    .form-success .success-icon { font-size: 44px; margin-bottom: 14px; }
+    .form-success h4 { font-size: 21px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .form-success p { color: var(--muted); font-size: 14px; }
+
+    /* ═══════ AUTH ═══════ */
+    .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 60px 32px; }
+    .auth-card {
+      background: var(--surface); border: 1.5px solid var(--border2);
+      border-radius: var(--r3); padding: 44px 40px;
+      width: 100%; max-width: 460px;
+      box-shadow: var(--shadow-lg);
+      transition: background .3s, border-color .3s;
+    }
+    .auth-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; justify-content: center; }
+    .auth-card h2 { font-family: 'Instrument Serif', serif; font-size: 30px; color: var(--text); text-align: center; margin-bottom: 6px; }
+    .auth-sub { font-size: 14.5px; color: var(--muted); text-align: center; margin-bottom: 28px; line-height: 1.5; }
+    .auth-tab-row {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border: 1.5px solid var(--border); border-radius: var(--r);
+      overflow: hidden; margin-bottom: 24px;
+    }
+    .auth-tab {
+      padding: 10px; font-size: 13.5px; font-weight: 600;
+      color: var(--muted); background: none; border: none; transition: all .2s;
+    }
+    .auth-tab.active { background: var(--blue); color: #fff; }
+    .auth-forgot { font-size: 12.5px; color: var(--blue); cursor: pointer; text-align: right; margin-bottom: 16px; display: block; }
+    .auth-divider { text-align: center; font-size: 12px; color: var(--muted); margin: 20px 0; position: relative; }
+    .auth-divider::before, .auth-divider::after { content:''; position: absolute; top: 50%; width: 42%; height: 1px; background: var(--border); }
+    .auth-divider::before { left: 0; } .auth-divider::after { right: 0; }
+    .auth-error { background: rgba(224,62,62,.1); border: 1px solid rgba(224,62,62,.2); border-radius: 8px; padding: 10px 14px; font-size: 13px; color: var(--red); margin-bottom: 16px; display: none; }
+    .auth-error.show { display: block; }
+
+    /* ═══════ TRACKER ═══════ */
+    .tracker-wrap { max-width: 1200px; margin: 0 auto; }
+    .tracker-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+    .tracker-summary { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; margin-bottom: 24px; }
+    .tracker-sum-card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--r2); padding: 16px 18px;
+      box-shadow: var(--shadow-sm); transition: all .2s;
+    }
+    .tracker-sum-card:hover { border-color: var(--blue); }
+    .tracker-sum-card .num { font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1; margin-bottom: 4px; }
+    .tracker-sum-card .lbl { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .c-all .num { color: var(--text); }
+    .c-review .num { color: var(--blue); }
+    .c-testing .num { color: var(--gold); }
+    .c-approved .num { color: var(--green); }
+    .c-pending .num { color: var(--muted); }
+
+    .tracker-toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tracker-search { flex: 1; min-width: 180px; }
+    .tracker-search input {
+      width: 100%; background: var(--surface); border: 1.5px solid var(--border2);
+      border-radius: 10px; padding: 9px 14px; color: var(--text);
+      font-size: 13.5px; outline: none; transition: border-color .2s;
+    }
+    .tracker-search input:focus { border-color: var(--blue); }
+    .tracker-search input::placeholder { color: var(--muted); }
+
+    .filter-btn {
+      padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--muted);
+      transition: all .18s; white-space: nowrap;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--blue-light); }
+    .filter-btn.active { background: var(--blue-dim); border-color: var(--blue); color: var(--blue); }
+
+    .app-table { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--r2); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .app-table-head { display: grid; grid-template-columns: 2fr 1.5fr 1.1fr 1fr 1fr 88px; background: var(--surface2); border-bottom: 1px solid var(--border); }
+    .app-table-head div { padding: 11px 16px; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .app-row { display: grid; grid-template-columns: 2fr 1.5fr 1.1fr 1fr 1fr 88px; border-bottom: 1px solid var(--border); transition: background .15s; cursor: pointer; }
+    .app-row:last-child { border-bottom: none; }
+    .app-row:hover { background: var(--card-hover); }
+    .app-row > div { padding: 14px 16px; font-size: 13px; display: flex; align-items: center; color: var(--text2); }
+    .app-name-cell .app-name { font-weight: 700; color: var(--text); font-size: 13.5px; }
+    .app-ref { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .progress-bar-wrap { width: 100%; flex-direction: column; gap: 4px; }
+    .progress-bar-bg { height: 5px; background: var(--surface2); border-radius: 3px; overflow: hidden; width: 100%; }
+    .progress-bar-fill { height: 100%; border-radius: 3px; transition: width .5s ease; }
+    .progress-pct { font-size: 11px; color: var(--muted); }
+
+    .row-btns { gap: 6px; flex-wrap: nowrap; }
+    .row-btn {
+      background: var(--surface2); border: 1px solid var(--border); border-radius: 7px;
+      color: var(--muted); font-size: 11.5px; padding: 4px 9px;
+      transition: all .15s; font-weight: 500; white-space: nowrap;
+    }
+    .row-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-dim); }
+    .row-btn.danger:hover { border-color: var(--red); color: var(--red); background: rgba(224,62,62,.08); }
+
+    .empty-state { text-align: center; padding: 56px 32px; }
+    .empty-state-icon { font-size: 44px; margin-bottom: 14px; opacity: .35; }
+    .empty-state h4 { font-size: 17px; font-weight: 700; color: var(--muted2); margin-bottom: 6px; }
+    .empty-state p { font-size: 13.5px; color: var(--muted); }
+
+    .new-app-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      color: #fff; font-size: 13.5px; font-weight: 700;
+      padding: 10px 18px; border-radius: 10px; border: none;
+      box-shadow: 0 3px 16px rgba(26,108,244,.3); transition: all .2s;
+    }
+    .new-app-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(26,108,244,.45); }
+
+    /* ═══════ DASHBOARD ═══════ */
+    .dashboard-grid { display: grid; grid-template-columns: 240px 1fr; gap: 28px; max-width: 1200px; margin: 0 auto; min-height: 70vh; }
+    .dash-sidebar {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--r2); padding: 20px; height: fit-content;
+      position: sticky; top: 90px; box-shadow: var(--shadow-sm);
+    }
+    .dash-avatar {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 800; color: #fff; margin: 0 auto 12px;
+    }
+    .dash-username { font-size: 15px; font-weight: 700; color: var(--text); text-align: center; }
+    .dash-email { font-size: 12px; color: var(--muted); text-align: center; margin-bottom: 20px; }
+    .dash-divider { height: 1px; background: var(--border); margin: 0 0 16px; }
+    .dash-nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 12px; border-radius: 9px; font-size: 13.5px;
+      font-weight: 500; color: var(--muted); background: none; border: none;
+      width: 100%; text-align: left; transition: all .18s; margin-bottom: 3px;
+    }
+    .dash-nav-item:hover { color: var(--text); background: var(--surface2); }
+    .dash-nav-item.active { color: var(--blue); background: var(--blue-dim); font-weight: 600; }
+    .dash-nav-icon { font-size: 15px; flex-shrink: 0; }
+    .dash-logout { color: var(--red) !important; }
+    .dash-logout:hover { background: rgba(224,62,62,.08) !important; }
+
+    .dash-main { min-width: 0; }
+    .dash-section { display: none; }
+    .dash-section.active { display: block; }
+
+    /* ═══════ MODAL ═══════ */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 500;
+      background: rgba(0,0,0,.55); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--bg2); border: 1.5px solid var(--border2);
+      border-radius: var(--r3); padding: 36px;
+      max-width: 540px; width: 100%; position: relative;
+      animation: modalIn .28s ease;
+      max-height: 90vh; overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      transition: background .3s, border-color .3s;
+    }
+    @keyframes modalIn { from{opacity:0;transform:scale(.96)translateY(8px)} to{opacity:1;transform:scale(1)translateY(0)} }
+    .modal-close {
+      position: absolute; top: 18px; right: 18px;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; width: 32px; height: 32px; color: var(--muted);
+      font-size: 18px; display: flex; align-items: center; justify-content: center;
+      transition: all .2s;
+    }
+    .modal-close:hover { background: var(--border); color: var(--text); }
+    .modal h3 { font-family: 'Instrument Serif', serif; font-size: 24px; color: var(--text); margin-bottom: 6px; padding-right: 36px; }
+    .modal > p.modal-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; }
+    .modal-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    .modal-detail-item { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r); padding: 13px; }
+    .modal-detail-item label { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 4px; }
+    .modal-detail-item span { font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .timeline { display: flex; flex-direction: column; gap: 0; margin-top: 16px; }
+    .timeline-item { display: flex; gap: 14px; position: relative; }
+    .timeline-item:not(:last-child)::after { content:''; position: absolute; left: 14px; top: 30px; bottom: -4px; width: 1.5px; background: var(--border); }
+    .timeline-dot {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 11px; margin-top: 2px;
+    }
+    .timeline-dot.done { background: rgba(0,168,107,.12); border: 1.5px solid rgba(0,168,107,.3); color: var(--green); }
+    .timeline-dot.curr { background: var(--blue-dim); border: 1.5px solid rgba(26,108,244,.4); color: var(--blue); animation: tpulse 2s ease-in-out infinite; }
+    .timeline-dot.pend { background: var(--surface2); border: 1.5px solid var(--border); color: var(--muted); }
+    @keyframes tpulse { 0%,100%{box-shadow:0 0 0 0 rgba(26,108,244,.3)} 50%{box-shadow:0 0 0 5px rgba(26,108,244,0)} }
+    .timeline-content { padding-bottom: 18px; flex: 1; }
+    .timeline-content strong { font-size: 13.5px; font-weight: 600; display: block; margin-bottom: 2px; color: var(--text); }
+    .timeline-content span { font-size: 12px; color: var(--muted); }
+
+    /* ═══════ TOAST ═══════ */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 999;
+      background: var(--bg2); border: 1.5px solid var(--border2);
+      border-radius: var(--r2); padding: 14px 18px;
+      display: flex; align-items: center; gap: 11px;
+      box-shadow: var(--shadow-lg); max-width: 320px;
+      transform: translateY(70px); opacity: 0;
+      transition: all .38s cubic-bezier(.175,.885,.32,1.275);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast-icon { font-size: 18px; flex-shrink: 0; }
+    .toast-text strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .toast-text span { font-size: 12.5px; color: var(--muted); }
+
+    /* ═══════ FOOTER ═══════ */
+    footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 56px 32px 32px; transition: background .3s; }
+    .footer-wrap { max-width: 1260px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 44px; margin-bottom: 48px; }
+    .footer-brand-desc { font-size: 13.5px; color: var(--muted); line-height: 1.75; margin-top: 14px; max-width: 260px; }
+    .footer-col h6 { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--text2); margin-bottom: 18px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a, .footer-col ul li button { font-size: 13.5px; color: var(--muted); transition: color .18s; font-weight: 400; background: none; border: none; text-align: left; padding: 0; cursor: pointer; }
+    .footer-col ul li a:hover, .footer-col ul li button:hover { color: var(--blue); }
+    .footer-bottom { border-top: 1px solid var(--border); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .footer-bottom p { font-size: 12.5px; color: var(--muted); }
+    .footer-socials { display: flex; gap: 7px; }
+    .footer-socials a { width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid var(--border); color: var(--muted); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; transition: all .2s; }
+    .footer-socials a:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-dim); }
+
+    /* ═══════ REVEAL ═══════ */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
     .reveal.in { opacity: 1; transform: translateY(0); }
 
-    /* RESPONSIVE */
-    @media (max-width: 980px) {
-      .hero-wrap { grid-template-columns: 1fr; gap: 52px; text-align: center; }
-      .hero-sub, .hero-actions { max-width: 100%; }
-      .hero-actions { justify-content: center; }
-      .hero-visual { order: -1; }
-      .stats-grid { grid-template-columns: 1fr 1fr; }
-      .stat-cell:nth-child(2) { border-right: none; }
-      .stat-cell:nth-child(3) { border-top: 1px solid var(--border); }
-      .services-grid { grid-template-columns: 1fr 1fr; }
-      .steps-row { grid-template-columns: 1fr 1fr; gap: 36px; }
-      .steps-row::before { display: none; }
-      .about-wrap { grid-template-columns: 1fr; gap: 48px; }
-      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    /* ═══════ RESPONSIVE ═══════ */
+    @media(max-width:1060px){
+      .dashboard-grid{grid-template-columns:1fr}
+      .dash-sidebar{position:static;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+      .dash-sidebar .dash-avatar,.dash-sidebar .dash-username,.dash-sidebar .dash-email,.dash-sidebar .dash-divider{display:none}
+      .dash-nav-item{width:auto;padding:7px 12px}
+      .tracker-summary{grid-template-columns:repeat(3,1fr)}
+      .app-table-head,.app-row{grid-template-columns:2fr 1.4fr 1fr 88px}
+      .app-table-head div:nth-child(3),.app-table-head div:nth-child(5),.app-row>div:nth-child(3),.app-row>div:nth-child(5){display:none}
     }
-    @media (max-width: 620px) {
-      .services-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-      .topbar-contact { font-size: 11px; gap: 14px; }
+    @media(max-width:960px){
+      .hero-wrap{grid-template-columns:1fr;gap:48px;text-align:center}
+      .hero-sub,.hero-actions{max-width:100%}
+      .hero-actions{justify-content:center}
+      .hero-visual{order:-1}
+      .stats-grid{grid-template-columns:1fr 1fr}
+      .stat-cell:nth-child(2){border-right:none}
+      .stat-cell:nth-child(3){border-top:1px solid var(--border)}
+      .services-grid{grid-template-columns:1fr 1fr}
+      .steps-row{grid-template-columns:1fr 1fr;gap:32px}
+      .steps-row::before{display:none}
+      .about-wrap{grid-template-columns:1fr;gap:44px}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+      .pricing-grid{grid-template-columns:1fr;max-width:440px;margin:0 auto}
+      .contact-grid{grid-template-columns:1fr}
+      .form-row{grid-template-columns:1fr}
+    }
+    @media(max-width:620px){
+      .services-grid{grid-template-columns:1fr}
+      .nav-links{display:none}
+      .mobile-btn{display:flex}
+      .topbar-contact .topbar-hours{display:none}
+      .tracker-summary{grid-template-columns:1fr 1fr}
+      .app-table-head,.app-row{grid-template-columns:1fr 1fr 88px}
+      .app-table-head div:nth-child(2),.app-table-head div:nth-child(3),.app-table-head div:nth-child(5),.app-row>div:nth-child(2),.app-row>div:nth-child(3),.app-row>div:nth-child(5){display:none}
+      .auth-card{padding:28px 20px}
+      .contact-form-card{padding:24px 18px}
+      .modal{padding:24px 18px}
+      .modal-detail-grid{grid-template-columns:1fr}
     }
   </style>
 </head>
 <body>
 
-<!-- TOPBAR -->
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <div class="toast-icon" id="toast-icon">✅</div>
+  <div class="toast-text">
+    <strong id="toast-title">Done</strong>
+    <span id="toast-msg">Action completed.</span>
+  </div>
+</div>
+
+<!-- ═══ APP DETAIL MODAL ═══ -->
+<div class="modal-overlay" id="modal-detail" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-detail')">×</button>
+    <h3 id="md-name">Application</h3>
+    <p class="modal-sub" id="md-ref"></p>
+    <div class="modal-detail-grid" id="md-grid"></div>
+    <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 10px">Progress Timeline</div>
+    <div class="timeline" id="md-timeline"></div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn-solid" style="font-size:13px;padding:10px 18px" onclick="closeModal('modal-detail')">Close</button>
+      <button class="btn-ghost" style="font-size:13px;padding:10px 18px" id="md-download-btn">Download Certificate</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ NEW APPLICATION MODAL ═══ -->
+<div class="modal-overlay" id="modal-newapp" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-newapp')">×</button>
+    <h3>New Application</h3>
+    <p class="modal-sub">Submit a new certification request. Our team reviews within one business day.</p>
+    <div class="form-group">
+      <label>Product / Device Name *</label>
+      <input type="text" id="na-product" placeholder="e.g. Smart Wi-Fi Router Model X200">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Service Type *</label>
+        <select id="na-type">
+          <option value="">Select…</option>
+          <option>ICASA Type Approval</option>
+          <option>NRCS Letter of Authority</option>
+          <option>Energy Efficiency (SANS941)</option>
+          <option>ZICTA Homologation</option>
+          <option>CRAN Homologation</option>
+          <option>Declaration of Equivalence</option>
+          <option>Product Testing</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Country</label>
+        <select id="na-country">
+          <option>South Africa</option>
+          <option>Zambia</option>
+          <option>Namibia</option>
+          <option>Multiple</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Notes / Special Requirements</label>
+      <textarea id="na-notes" placeholder="Existing test reports, deadlines, special requirements…"></textarea>
+    </div>
+    <div class="auth-error" id="na-error"></div>
+    <button class="btn-solid" style="width:100%;justify-content:center" onclick="submitNewApp()">Submit Application <span class="btn-arrow">→</span></button>
+  </div>
+</div>
+
+<!-- ═══ PASSWORD RESET MODAL ═══ -->
+<div class="modal-overlay" id="modal-reset" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-reset')">×</button>
+    <h3>Reset password</h3>
+    <p class="modal-sub">Enter your email and we'll send a reset link within a few minutes.</p>
+    <div class="form-group"><label>Email address</label><input type="email" id="reset-email" placeholder="you@company.co.za"></div>
+    <button class="btn-solid" style="width:100%;justify-content:center" onclick="submitReset()">Send Reset Link →</button>
+  </div>
+</div>
+
+<!-- ═══ TOPBAR ═══ -->
 <div class="topbar">
   <div class="topbar-wrap">
     <div class="topbar-social">
-      <a href="#">f</a>
-      <a href="#">𝕏</a>
-      <a href="#">in</a>
+      <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+      <a href="https://x.com" target="_blank" rel="noopener" aria-label="X / Twitter">𝕏</a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
     </div>
     <div class="topbar-contact">
-      <span><span class="dot"></span> +27 79 701 0088</span>
-      <span><span class="dot"></span> sales@dataxlab.co.za</span>
-      <span><span class="dot"></span> Mon – Fri &nbsp;08:00 – 17:00</span>
+      <span><span class="tdot"></span><a href="tel:+27797010088">+27 79 701 0088</a></span>
+      <span><span class="tdot"></span><a href="mailto:sales@dataxlab.co.za">sales@dataxlab.co.za</a></span>
+      <span class="topbar-hours"><span class="tdot"></span>Mon – Fri 08:00 – 17:00</span>
     </div>
   </div>
 </div>
 
-<!-- NAV -->
+<!-- ═══ NAV ═══ -->
 <nav>
   <div class="nav-wrap">
-    <div class="logo-mark">
+    <div class="logo-mark" onclick="showPage('home')">
       <div class="logo-icon">DX</div>
       <div class="logo-text">data<span>x</span>lab</div>
     </div>
-    <ul class="nav-links">
-      <li><a href="#">Home</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#">Pricing</a></li>
-      <li><a href="#">Contact</a></li>
-      <li><a href="#" class="nav-cta">Login</a></li>
+    <ul class="nav-links" id="nav-links">
+      <li><button onclick="showPage('home')" id="nav-home" class="active-nav">Home</button></li>
+      <li><button onclick="navToSection('services')" id="nav-services">Services</button></li>
+      <li><button onclick="navToSection('about')" id="nav-about">About</button></li>
+      <li><button onclick="showPage('pricing')" id="nav-pricing">Pricing</button></li>
+      <li><button onclick="showPage('contact')" id="nav-contact">Contact</button></li>
+      <li class="nav-tracker-wrap">
+        <button onclick="requireAuth('tracker')" id="nav-tracker">My Applications</button>
+        <div class="notif-dot" id="notif-dot"></div>
+      </li>
+      <li id="nav-auth-li"><button onclick="showPage('auth')" class="nav-cta" id="nav-auth-btn">Login</button></li>
     </ul>
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="toggle-wrap">
+        <span class="toggle-label" id="toggle-lbl">☀️</span>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"></button>
+      </div>
+      <button class="mobile-btn" id="mobile-btn" onclick="toggleMobile()" aria-label="Open menu">☰</button>
+    </div>
   </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-wrap">
-    <div>
-      <div class="hero-pill">
-        <div class="hero-pill-dot">✓</div>
-        <span>South Africa's #1 Certification Agency</span>
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <button onclick="showPage('home');closeMobile()">🏠 Home</button>
+  <button onclick="navToSection('services');closeMobile()">📡 Services</button>
+  <button onclick="navToSection('about');closeMobile()">ℹ️ About</button>
+  <button onclick="showPage('pricing');closeMobile()">💰 Pricing</button>
+  <button onclick="showPage('contact');closeMobile()">✉️ Contact</button>
+  <div class="mobile-divider"></div>
+  <button onclick="requireAuth('tracker');closeMobile()">📋 My Applications</button>
+  <button onclick="showPage('auth');closeMobile()" style="color:var(--blue);font-weight:700" id="mobile-auth-btn">Login / Register</button>
+  <div class="mobile-divider"></div>
+  <button onclick="toggleTheme()" style="font-size:13px;color:var(--muted)" id="mobile-theme-btn">🌙 Switch to Dark Mode</button>
+</div>
+
+<!-- ══════════════════════════════════
+     HOME PAGE
+══════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-wrap">
+      <div>
+        <div class="hero-pill">
+          <div class="hero-pill-dot">✓</div>
+          <span>South Africa's #1 Certification Agency</span>
+        </div>
+        <h1>Your partner for<br><em>every</em> regulatory<br>approval.</h1>
+        <p class="hero-sub">Long-standing relationships with ICASA, NRCS, ZICTA and CRAN — we get your products certified timeously and with minimal effort on your part.</p>
+        <div class="hero-actions">
+          <button class="btn-solid" onclick="showPage('auth')">Get Started <span class="btn-arrow">→</span></button>
+          <button class="btn-ghost" onclick="scrollToId('services')">Our Services <span class="btn-arrow">→</span></button>
+        </div>
       </div>
-      <h1>Your partner for<br><em>every</em> regulatory<br>approval.</h1>
-      <p class="hero-sub">Long-standing relationships with ICASA, NRCS, ZICTA and CRAN — we get your products certified timeously and with minimal effort on your part.</p>
-      <div class="hero-actions">
-        <a href="#" class="btn-solid">Get Started <span class="btn-arrow">→</span></a>
-        <a href="#services" class="btn-ghost">Our Services <span class="btn-arrow">→</span></a>
+      <div class="hero-visual">
+        <div class="cert-panel">
+          <div class="cert-panel-header">
+            <div class="cert-panel-icon">📋</div>
+            <div>
+              <div class="cert-panel-title">Active Applications</div>
+              <div class="cert-panel-sub">Updated just now</div>
+            </div>
+          </div>
+          <div class="cert-row"><div class="cert-row-left">ICASA Type Approval · REF-2025-041</div><span class="badge badge-green">Approved</span></div>
+          <div class="cert-row"><div class="cert-row-left">NRCS Letter of Authority · LoA-8872</div><span class="badge badge-blue">In Review</span></div>
+          <div class="cert-row"><div class="cert-row-left">ZICTA Homologation · ZM-2025-019</div><span class="badge badge-green">Approved</span></div>
+          <div class="cert-row" style="border-bottom:none"><div class="cert-row-left">Energy Efficiency · SANS941</div><span class="badge badge-gold">Testing</span></div>
+          <div class="mini-cards">
+            <div class="mini-card"><div class="mini-card-num">14d</div><div class="mini-card-label">Avg. turnaround</div></div>
+            <div class="mini-card"><div class="mini-card-num">100%</div><div class="mini-card-label">Success rate</div></div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="cert-panel">
-        <div class="cert-panel-header">
-          <div class="cert-panel-icon">📋</div>
-          <div>
-            <div class="cert-panel-title">Active Applications</div>
-            <div class="cert-panel-sub">Updated just now</div>
-          </div>
-        </div>
-        <div class="cert-row">
-          <div class="cert-row-left">ICASA Type Approval · REF-2025-041</div>
-          <span class="badge badge-green">Approved</span>
-        </div>
-        <div class="cert-row">
-          <div class="cert-row-left">NRCS Letter of Authority · LoA-8872</div>
-          <span class="badge badge-blue">In Review</span>
-        </div>
-        <div class="cert-row">
-          <div class="cert-row-left">ZICTA Homologation · ZM-2025-019</div>
-          <span class="badge badge-green">Approved</span>
-        </div>
-        <div class="cert-row" style="border-bottom:none">
-          <div class="cert-row-left">Energy Efficiency · SANS941</div>
-          <span class="badge badge-gold">Testing</span>
-        </div>
-        <div class="mini-cards">
-          <div class="mini-card">
-            <div class="mini-card-num">14d</div>
-            <div class="mini-card-label">Avg. turnaround</div>
-          </div>
-          <div class="mini-card">
-            <div class="mini-card-num">100%</div>
-            <div class="mini-card-label">Success rate</div>
-          </div>
-        </div>
-      </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="clients-strip">
+    <div class="marquee-track">
+      <div class="marquee-item">Verimark</div><div class="marquee-item">Rectron</div><div class="marquee-item">Axiz</div><div class="marquee-item">Arista</div><div class="marquee-item">Dell</div><div class="marquee-item">Lenovo</div><div class="marquee-item">MIA</div><div class="marquee-item">ICT Grows</div><div class="marquee-item">Samsung</div><div class="marquee-item">Huawei</div>
+      <div class="marquee-item">Verimark</div><div class="marquee-item">Rectron</div><div class="marquee-item">Axiz</div><div class="marquee-item">Arista</div><div class="marquee-item">Dell</div><div class="marquee-item">Lenovo</div><div class="marquee-item">MIA</div><div class="marquee-item">ICT Grows</div><div class="marquee-item">Samsung</div><div class="marquee-item">Huawei</div>
     </div>
   </div>
-</section>
 
-<!-- MARQUEE -->
-<div class="clients-strip">
-  <div class="marquee-track">
-    <div class="marquee-item">Verimark</div>
-    <div class="marquee-item">Rectron</div>
-    <div class="marquee-item">Axiz</div>
-    <div class="marquee-item">Arista</div>
-    <div class="marquee-item">Dell</div>
-    <div class="marquee-item">Lenovo</div>
-    <div class="marquee-item">MIA</div>
-    <div class="marquee-item">ICT Grows</div>
-    <div class="marquee-item">Verimark</div>
-    <div class="marquee-item">Rectron</div>
-    <div class="marquee-item">Axiz</div>
-    <div class="marquee-item">Arista</div>
-    <div class="marquee-item">Dell</div>
-    <div class="marquee-item">Lenovo</div>
-    <div class="marquee-item">MIA</div>
-    <div class="marquee-item">ICT Grows</div>
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="stats-wrap">
+      <div class="stats-grid reveal">
+        <div class="stat-cell"><div class="stat-num">500<span class="stat-unit">+</span></div><div class="stat-label">Certifications processed</div><div class="stat-desc">Across SA, Zambia &amp; Namibia</div></div>
+        <div class="stat-cell"><div class="stat-num">6<span class="stat-unit">+</span></div><div class="stat-label">Years experience</div><div class="stat-desc">Established 2019</div></div>
+        <div class="stat-cell"><div class="stat-num">3</div><div class="stat-label">Countries covered</div><div class="stat-desc">ZA · ZM · NA</div></div>
+        <div class="stat-cell"><div class="stat-num">14<span class="stat-unit">d</span></div><div class="stat-label">Average turnaround</div><div class="stat-desc">From submission to certificate</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-wrap">
+      <div class="services-header reveal">
+        <div class="section-tag">Services</div>
+        <h2 class="section-title">Everything you need<br>to get <em>certified</em>.</h2>
+        <p class="section-body">We handle ICASA, NRCS, Energy Efficiency, and cross-border certifications — managing all documentation and submissions so you don't have to.</p>
+      </div>
+      <div class="services-grid">
+        <div class="svc reveal"><div class="svc-head"><div class="svc-icon svc-icon-blue">📡</div><div><h4>ICASA Applications</h4><div class="svc-tag">Radio &amp; Telecom</div></div></div><p>Full homologation service including report vetting, submission tracking, and certificate delivery. Label Authorization letters allow stickering abroad, cutting local production costs.</p></div>
+        <div class="svc reveal" style="transition-delay:.07s"><div class="svc-head"><div class="svc-icon svc-icon-cyan">📜</div><div><h4>NRCS LOA</h4><div class="svc-tag">Letter of Authority</div></div></div><p>End-to-end LOA processing — from registration through submission to final certificate. We manage every step with precision to ensure timeous delivery.</p></div>
+        <div class="svc reveal" style="transition-delay:.14s"><div class="svc-head"><div class="svc-icon svc-icon-gold">🔬</div><div><h4>Product Testing</h4><div class="svc-tag">CNAS · SANAS Labs</div></div></div><p>When reports are non-compliant or missing, we arrange testing via accredited laboratories. All you need to provide is a product sample.</p></div>
+        <div class="svc reveal" style="transition-delay:.07s"><div class="svc-head"><div class="svc-icon svc-icon-blue">📄</div><div><h4>Declaration Facilitation</h4><div class="svc-tag">Equivalent Standards</div></div></div><p>If your test report uses an equivalent standard not accepted by regulators, we issue a Declaration of Equivalence to make it compliant for submission.</p></div>
+        <div class="svc reveal" style="transition-delay:.14s"><div class="svc-head"><div class="svc-icon svc-icon-cyan">⚡</div><div><h4>Energy Efficiency</h4><div class="svc-tag">SANS941 · IEC 62087</div></div></div><p>We facilitate EE certification under SANS941 and IEC 62087. If the manufacturer lacks documentation, we coordinate the full testing process.</p></div>
+        <div class="svc reveal" style="transition-delay:.21s"><div class="svc-head"><div class="svc-icon svc-icon-gold">🌍</div><div><h4>ZICTA &amp; CRAN</h4><div class="svc-tag">Zambia · Namibia</div></div></div><p>Cross-border homologation via our trusted ZICTA and CRAN networks. We leverage local agents and direct regulatory relationships for rapid approval.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="how-wrap">
+      <div class="how-header reveal">
+        <div class="section-tag">Process</div>
+        <h2 class="section-title">Simple from start<br>to <em>certified</em>.</h2>
+        <p class="section-body">A straightforward four-step process designed to minimise your effort while maximising speed.</p>
+      </div>
+      <div class="steps-row reveal">
+        <div class="step"><div class="step-num">1</div><h4>Register &amp; Submit</h4><p>Create your account and submit your product details along with any existing documentation.</p></div>
+        <div class="step"><div class="step-num">2</div><h4>Document Vetting</h4><p>Our team reviews all reports and forms, identifying gaps and ensuring everything is correctly prepared.</p></div>
+        <div class="step"><div class="step-num">3</div><h4>Regulatory Submission</h4><p>We submit directly to ICASA, NRCS, ZICTA, or CRAN and actively monitor the application status.</p></div>
+        <div class="step"><div class="step-num">4</div><h4>Certificate Delivery</h4><p>Once approved, we deliver your certification documentation directly to you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-wrap">
+      <div class="reveal">
+        <div class="about-card">
+          <div class="about-card-top">
+            <div class="about-logo-big">DX</div>
+            <div><h3>Data X Lab</h3><small>Regulatory Certification Agency · est. 2019</small></div>
+          </div>
+          <div class="about-divider"></div>
+          <div class="about-stat-row">
+            <div class="about-mini-stat"><div class="about-mini-stat-n">500+</div><div class="about-mini-stat-l">Approvals processed</div></div>
+            <div class="about-mini-stat"><div class="about-mini-stat-n">3</div><div class="about-mini-stat-l">Regulatory bodies</div></div>
+            <div class="about-mini-stat"><div class="about-mini-stat-n">6yr</div><div class="about-mini-stat-l">Track record</div></div>
+            <div class="about-mini-stat"><div class="about-mini-stat-n">ZA·ZM·NA</div><div class="about-mini-stat-l">Countries covered</div></div>
+          </div>
+          <div class="about-quote">"Our professional service ethics gives you peace of mind — from first document to final certificate."</div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:.12s">
+        <div class="section-tag">About Us</div>
+        <h2 class="section-title">We speak to<br><em>regulators</em> for you.</h2>
+        <p class="section-body">Established in 2019, DATAXLAB has earned its reputation as South Africa's leading certification agency through deep regulatory relationships and meticulous documentation management.</p>
+        <ul class="check-list">
+          <li><span class="check-icon">✓</span>Direct relationships with ICASA, NRCS, ZICTA and CRAN</li>
+          <li><span class="check-icon">✓</span>Complete documentation management — forms populated correctly, every time</li>
+          <li><span class="check-icon">✓</span>Regular meetings with regulators to stay ahead of policy changes</li>
+          <li><span class="check-icon">✓</span>End-to-end process monitoring with proactive status updates</li>
+          <li><span class="check-icon">✓</span>Cross-border coverage through vetted local agents in Zambia and Namibia</li>
+        </ul>
+        <div style="margin-top:36px"><button class="btn-solid" onclick="showPage('auth')">Register Today <span class="btn-arrow">→</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-wrap reveal">
+      <h2>Ready to get your product <em>approved?</em></h2>
+      <p>Join hundreds of companies who trust Data X Lab to navigate South African and regional regulatory requirements efficiently.</p>
+      <div class="cta-btns">
+        <button class="btn-solid" onclick="showPage('auth')">Start Your Application <span class="btn-arrow">→</span></button>
+        <button class="btn-ghost" onclick="showPage('pricing')">View Pricing</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (inside home) -->
+  <footer>
+    <div class="footer-wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="logo-mark" style="cursor:default">
+            <div class="logo-icon" style="width:32px;height:32px;font-size:12px">DX</div>
+            <div class="logo-text">data<span>x</span>lab</div>
+          </div>
+          <p class="footer-brand-desc">South Africa's leading agency for ICASA type approval, NRCS LOA and regulatory certification. Established 2019.</p>
+        </div>
+        <div class="footer-col">
+          <h6>Services</h6>
+          <ul>
+            <li><button onclick="scrollToId('services')">ICASA Applications</button></li>
+            <li><button onclick="scrollToId('services')">NRCS LOA</button></li>
+            <li><button onclick="scrollToId('services')">Product Testing</button></li>
+            <li><button onclick="scrollToId('services')">Energy Efficiency</button></li>
+            <li><button onclick="scrollToId('services')">ZICTA Certification</button></li>
+            <li><button onclick="scrollToId('services')">CRAN Certification</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h6>Company</h6>
+          <ul>
+            <li><button onclick="scrollToId('about')">About Us</button></li>
+            <li><button onclick="showPage('pricing')">Pricing</button></li>
+            <li><button onclick="showPage('auth')">Register</button></li>
+            <li><button onclick="showPage('auth')">Login</button></li>
+            <li><button onclick="showPage('contact')">Contact</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h6>Contact</h6>
+          <ul>
+            <li><a href="tel:+27797010088">+27 79 701 0088</a></li>
+            <li><a href="mailto:sales@dataxlab.co.za">sales@dataxlab.co.za</a></li>
+            <li><a>Mon – Fri: 08:00 – 17:00</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Data X Lab. All rights reserved.</p>
+        <div class="footer-socials">
+          <a href="https://facebook.com" target="_blank" rel="noopener">f</a>
+          <a href="https://x.com" target="_blank" rel="noopener">𝕏</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener">in</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PRICING PAGE
+══════════════════════════════════ -->
+<div class="page" id="page-pricing">
+  <section class="page-section">
+    <div class="page-header reveal">
+      <div class="section-tag">Pricing</div>
+      <h2 class="section-title">Transparent <em>pricing</em>,<br>no surprises.</h2>
+      <p class="section-body">All prices are per certification application. Complex or bundled applications may qualify for volume discounts — contact us to discuss.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-tier">Starter</div>
+        <div class="pricing-name">Single Cert</div>
+        <div class="pricing-desc">Perfect for one-off product approvals. Full-service management from submission to certificate.</div>
+        <div class="pricing-price"><strong>Starting from</strong><em>R 2 500</em> per application</div>
+        <ul class="pricing-features">
+          <li>One certification application</li>
+          <li>Document vetting &amp; preparation</li>
+          <li>Regulatory submission</li>
+          <li>Email status updates</li>
+          <li>Certificate delivery</li>
+        </ul>
+        <button class="btn-ghost pricing-cta" onclick="showPage('contact')">Get a Quote →</button>
+      </div>
+      <div class="pricing-card featured reveal" style="transition-delay:.07s">
+        <div class="pricing-tier">Professional</div>
+        <div class="pricing-name">Bundle</div>
+        <div class="pricing-desc">Our most popular option for importers needing ICASA + NRCS together, or multi-country coverage.</div>
+        <div class="pricing-price"><strong>Starting from</strong><em>R 4 500</em> per bundle</div>
+        <ul class="pricing-features">
+          <li>Two certifications (e.g. ICASA + NRCS)</li>
+          <li>Priority document review</li>
+          <li>Dedicated case manager</li>
+          <li>WhatsApp status updates</li>
+          <li>Certificate delivery + copies</li>
+          <li>Declaration of Equivalence if needed</li>
+        </ul>
+        <button class="btn-solid pricing-cta" onclick="showPage('contact')">Get a Quote →</button>
+      </div>
+      <div class="pricing-card reveal" style="transition-delay:.14s">
+        <div class="pricing-tier">Enterprise</div>
+        <div class="pricing-name">Volume</div>
+        <div class="pricing-desc">For distributors and OEMs with ongoing certification needs across multiple product lines.</div>
+        <div class="pricing-price"><strong>Custom pricing</strong><em>Contact us</em> for a tailored quote</div>
+        <ul class="pricing-features">
+          <li>Unlimited applications</li>
+          <li>All countries: ZA, ZM, NA</li>
+          <li>Monthly reporting dashboard</li>
+          <li>Dedicated account executive</li>
+          <li>SLA-backed turnaround</li>
+          <li>Volume discounts apply</li>
+        </ul>
+        <button class="btn-ghost pricing-cta" onclick="showPage('contact')">Contact Sales →</button>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:18px">Testing fees and regulatory authority fees are additional — we quote these upfront with no surprises.</p>
+      <button class="btn-ghost" onclick="showPage('contact')">Have questions? Contact us →</button>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════
+     CONTACT PAGE
+══════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <section class="page-section">
+    <div class="page-header reveal">
+      <div class="section-tag">Contact</div>
+      <h2 class="section-title">Let's get your<br>product <em>certified</em>.</h2>
+      <p class="section-body">Fill in the form and a specialist will be in touch within one business day.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-info-card"><h4>📞 Phone</h4><p><a href="tel:+27797010088">+27 79 701 0088</a></p></div>
+        <div class="contact-info-card"><h4>✉️ Email</h4><p><a href="mailto:sales@dataxlab.co.za">sales@dataxlab.co.za</a></p></div>
+        <div class="contact-info-card"><h4>🕐 Office Hours</h4><p>Monday – Friday<br>08:00 – 17:00 SAST</p></div>
+        <div class="contact-info-card"><h4>🌍 Countries Served</h4><p>South Africa · Zambia · Namibia<br><span style="color:var(--muted);font-size:12.5px">ICASA · NRCS · ZICTA · CRAN</span></p></div>
+        <div class="contact-info-card"><h4>📍 Regulatory Bodies</h4><p style="font-size:12.5px">ICASA · NRCS · ZICTA (Zambia) · CRAN (Namibia)<br><span style="color:var(--muted)">All submissions handled in-house</span></p></div>
+      </div>
+      <div class="reveal" style="transition-delay:.1s">
+        <div class="contact-form-card">
+          <h3>Send us a message</h3>
+          <p>We respond within one business day.</p>
+          <div id="contact-form-body">
+            <div class="form-row">
+              <div class="form-group"><label>First Name *</label><input type="text" id="cf-fname" placeholder="John"></div>
+              <div class="form-group"><label>Last Name *</label><input type="text" id="cf-lname" placeholder="Smith"></div>
+            </div>
+            <div class="form-group"><label>Company</label><input type="text" id="cf-company" placeholder="Acme Imports (Pty) Ltd"></div>
+            <div class="form-group"><label>Email *</label><input type="email" id="cf-email" placeholder="john@company.co.za"></div>
+            <div class="form-group"><label>Phone</label><input type="tel" id="cf-phone" placeholder="+27 79 000 0000"></div>
+            <div class="form-group">
+              <label>Service Needed</label>
+              <select id="cf-service">
+                <option value="">Select a service…</option>
+                <option>ICASA Type Approval</option>
+                <option>NRCS Letter of Authority</option>
+                <option>Product Testing</option>
+                <option>Energy Efficiency (SANS941)</option>
+                <option>ZICTA Homologation (Zambia)</option>
+                <option>CRAN Homologation (Namibia)</option>
+                <option>Declaration of Equivalence</option>
+                <option>Multiple / Bundle</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Message</label><textarea id="cf-message" placeholder="Tell us about your product and what you need certified…"></textarea></div>
+            <button class="btn-solid" style="width:100%;justify-content:center" id="contact-submit-btn" onclick="submitContact()">Send Message <span class="btn-arrow">→</span></button>
+          </div>
+          <div class="form-success" id="contact-success">
+            <div class="success-icon">✅</div>
+            <h4>Message sent!</h4>
+            <p>Thank you — a specialist will contact you within one business day.</p>
+            <button class="btn-ghost" style="margin-top:16px" onclick="resetContact()">Send another message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════
+     AUTH PAGE
+══════════════════════════════════ -->
+<div class="page" id="page-auth">
+  <div class="auth-page">
+    <div class="auth-card reveal">
+      <div class="auth-logo">
+        <div class="logo-icon">DX</div>
+        <div class="logo-text">data<span>x</span>lab</div>
+      </div>
+      <div class="auth-tab-row">
+        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Login</button>
+        <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Register</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="auth-login">
+        <h2>Welcome back</h2>
+        <p class="auth-sub">Login to track your certification applications.</p>
+        <div class="auth-error" id="login-error"></div>
+        <div class="form-group"><label>Email address</label><input type="email" id="login-email" placeholder="you@company.co.za" onkeydown="if(event.key==='Enter')submitLogin()"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="login-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')submitLogin()"></div>
+        <span class="auth-forgot" onclick="openModal('modal-reset')">Forgot password?</span>
+        <button class="btn-solid" style="width:100%;justify-content:center" onclick="submitLogin()">Login to Portal <span class="btn-arrow">→</span></button>
+        <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:16px">
+          Don't have an account? <button style="background:none;border:none;color:var(--blue);font-weight:700;font-size:13px" onclick="switchAuthTab('register')">Register free</button>
+        </p>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="auth-register" style="display:none">
+        <h2>Create account</h2>
+        <p class="auth-sub">Register to submit and track your certification applications.</p>
+        <div class="auth-error" id="register-error"></div>
+        <div class="form-row">
+          <div class="form-group"><label>First Name *</label><input type="text" id="reg-fname" placeholder="John"></div>
+          <div class="form-group"><label>Last Name *</label><input type="text" id="reg-lname" placeholder="Smith"></div>
+        </div>
+        <div class="form-group"><label>Company</label><input type="text" id="reg-company" placeholder="Acme Imports (Pty) Ltd"></div>
+        <div class="form-group"><label>Email address *</label><input type="email" id="reg-email" placeholder="you@company.co.za"></div>
+        <div class="form-group"><label>Password * <span style="color:var(--muted);font-size:11px">(min 6 chars)</span></label><input type="password" id="reg-pass" placeholder="Create a password"></div>
+        <div class="form-group"><label>Phone number</label><input type="tel" id="reg-phone" placeholder="+27 79 000 0000"></div>
+        <button class="btn-solid" style="width:100%;justify-content:center" onclick="submitRegister()">Create Account <span class="btn-arrow">→</span></button>
+        <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:14px;line-height:1.5">By registering you agree to our terms of service and privacy policy.</p>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- STATS -->
-<section class="stats-section">
-  <div class="stats-wrap">
-    <div class="stats-grid reveal">
-      <div class="stat-cell">
-        <div class="stat-num">500<span class="stat-unit">+</span></div>
-        <div class="stat-label">Certifications processed</div>
-        <div class="stat-desc">Across SA, Zambia & Namibia</div>
+<!-- ══════════════════════════════════
+     DASHBOARD / PORTAL PAGE
+══════════════════════════════════ -->
+<div class="page" id="page-dashboard">
+  <section class="page-section">
+    <div class="dashboard-grid">
+      <!-- Sidebar -->
+      <div class="dash-sidebar reveal">
+        <div class="dash-avatar" id="dash-avatar-initials">?</div>
+        <div class="dash-username" id="dash-uname">Loading…</div>
+        <div class="dash-email" id="dash-uemail"></div>
+        <div class="dash-divider"></div>
+        <button class="dash-nav-item active" data-dsec="tracker" onclick="switchDash('tracker')"><span class="dash-nav-icon">📋</span>My Applications</button>
+        <button class="dash-nav-item" data-dsec="newapp" onclick="openModal('modal-newapp')"><span class="dash-nav-icon">➕</span>New Application</button>
+        <button class="dash-nav-item" data-dsec="profile" onclick="switchDash('profile')"><span class="dash-nav-icon">👤</span>Profile</button>
+        <button class="dash-nav-item" data-dsec="support" onclick="switchDash('support')"><span class="dash-nav-icon">💬</span>Support</button>
+        <div class="dash-divider"></div>
+        <button class="dash-nav-item dash-logout" onclick="logout()"><span class="dash-nav-icon">🚪</span>Logout</button>
       </div>
-      <div class="stat-cell">
-        <div class="stat-num">6<span class="stat-unit">+</span></div>
-        <div class="stat-label">Years experience</div>
-        <div class="stat-desc">Established 2019</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-num">3</div>
-        <div class="stat-label">Countries covered</div>
-        <div class="stat-desc">ZA · ZM · NA</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-num">14<span class="stat-unit">d</span></div>
-        <div class="stat-label">Average turnaround</div>
-        <div class="stat-desc">From submission to cert</div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- SERVICES -->
-<section id="services">
-  <div class="services-wrap">
-    <div class="services-header reveal">
-      <div class="section-tag">Services</div>
-      <h2 class="section-title">Everything you need<br>to get <em>certified</em>.</h2>
-      <p class="section-body">We handle ICASA, NRCS, Energy Efficiency, and cross-border certifications — managing all documentation and submissions so you don't have to.</p>
-    </div>
-    <div class="services-grid">
-      <div class="svc reveal">
-        <div class="svc-head">
-          <div class="svc-icon svc-icon-blue">📡</div>
-          <div><h4>ICASA Applications</h4><div class="svc-tag">Radio &amp; Telecom</div></div>
-        </div>
-        <p>Full homologation service including report vetting, submission tracking, and certificate delivery. Label Authorization letters allow stickering abroad, cutting local production costs.</p>
-      </div>
-      <div class="svc reveal" style="transition-delay:.07s">
-        <div class="svc-head">
-          <div class="svc-icon svc-icon-cyan">📜</div>
-          <div><h4>NRCS LOA</h4><div class="svc-tag">Letter of Authority</div></div>
-        </div>
-        <p>End-to-end LOA processing — from registration through submission to final certificate. We manage every step with precision to ensure timeous delivery.</p>
-      </div>
-      <div class="svc reveal" style="transition-delay:.14s">
-        <div class="svc-head">
-          <div class="svc-icon svc-icon-gold">🔬</div>
-          <div><h4>Product Testing</h4><div class="svc-tag">CNAS · SANAS Labs</div></div>
-        </div>
-        <p>When reports are non-compliant or missing, we arrange testing via accredited laboratories. All you need to provide is a product sample.</p>
-      </div>
-      <div class="svc reveal" style="transition-delay:.07s">
-        <div class="svc-head">
-          <div class="svc-icon svc-icon-blue">📄</div>
-          <div><h4>Declaration Facilitation</h4><div class="svc-tag">Equivalent Standards</div></div>
-        </div>
-        <p>If your test report uses an equivalent standard not accepted by regulators, we issue a Declaration of Equivalence to make it compliant for submission.</p>
-      </div>
-      <div class="svc reveal" style="transition-delay:.14s">
-        <div class="svc-head">
-          <div class="svc-icon svc-icon-cyan">⚡</div>
-          <div><h4>Energy Efficiency</h4><div class="svc-tag">SANS941 · IEC 62087</div></div>
-        </div>
-        <p>We facilitate EE certification under SANS941 and IEC 62087. If the manufacturer lacks documentation, we coordinate the full testing process.</p>
-      </div>
-      <div class="svc reveal" style="transition-delay:.21s">
-        <div class="svc-head">
-          <div class="svc-icon svc-icon-gold">🌍</div>
-          <div><h4>ZICTA &amp; CRAN</h4><div class="svc-tag">Zambia · Namibia</div></div>
-        </div>
-        <p>Cross-border homologation via our trusted ZICTA and CRAN networks. We leverage local agents and direct regulatory relationships for rapid approval.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section id="how">
-  <div class="how-wrap">
-    <div class="how-header reveal">
-      <div class="section-tag">Process</div>
-      <h2 class="section-title">Simple from start<br>to <em>certified</em>.</h2>
-      <p class="section-body">A straightforward four-step process designed to minimise your effort while maximising speed.</p>
-    </div>
-    <div class="steps-row reveal">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h4>Register &amp; Submit</h4>
-        <p>Create your account and submit your product details along with any existing documentation.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h4>Document Vetting</h4>
-        <p>Our team reviews all reports and forms, identifying gaps and ensuring everything is correctly prepared.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h4>Regulatory Submission</h4>
-        <p>We submit directly to ICASA, NRCS, ZICTA, or CRAN and actively monitor the application status.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <h4>Certificate Delivery</h4>
-        <p>Once approved, we deliver your certification documentation directly to you.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="about-wrap">
-    <div class="reveal">
-      <div class="about-card">
-        <div class="about-card-top">
-          <div class="about-logo-big">DX</div>
-          <div>
-            <h3>Data X Lab</h3>
-            <small>Regulatory Certification Agency · est. 2019</small>
+      <!-- Main -->
+      <div class="dash-main">
+        <!-- TRACKER SECTION -->
+        <div class="dash-section active" id="dsec-tracker">
+          <div class="tracker-header reveal">
+            <div>
+              <div class="section-tag">My Portal</div>
+              <h2 class="section-title" style="margin-bottom:6px">Application <em>Tracker</em></h2>
+              <p style="font-size:14.5px;color:var(--muted)">Live status of all your certification applications.</p>
+            </div>
+            <button class="new-app-btn" onclick="openModal('modal-newapp')">+ New Application</button>
+          </div>
+          <div class="tracker-summary reveal" id="tracker-summary"></div>
+          <div class="tracker-toolbar reveal">
+            <div class="tracker-search"><input type="text" id="tracker-search" placeholder="Search by product or reference…" oninput="renderTracker()"></div>
+            <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">All</button>
+            <button class="filter-btn" data-filter="In Review" onclick="setFilter('In Review')">In Review</button>
+            <button class="filter-btn" data-filter="Testing" onclick="setFilter('Testing')">Testing</button>
+            <button class="filter-btn" data-filter="Approved" onclick="setFilter('Approved')">Approved</button>
+            <button class="filter-btn" data-filter="Pending" onclick="setFilter('Pending')">Pending</button>
+          </div>
+          <div class="app-table reveal" id="app-table">
+            <div class="app-table-head">
+              <div>Product / Application</div>
+              <div>Service Type</div>
+              <div>Progress</div>
+              <div>Country</div>
+              <div>Status</div>
+              <div>Actions</div>
+            </div>
+            <div id="app-table-body"></div>
           </div>
         </div>
-        <div class="about-divider"></div>
-        <div class="about-stat-row">
-          <div class="about-mini-stat">
-            <div class="about-mini-stat-n">500+</div>
-            <div class="about-mini-stat-l">Approvals processed</div>
-          </div>
-          <div class="about-mini-stat">
-            <div class="about-mini-stat-n">3</div>
-            <div class="about-mini-stat-l">Regulatory bodies</div>
-          </div>
-          <div class="about-mini-stat">
-            <div class="about-mini-stat-n">6yr</div>
-            <div class="about-mini-stat-l">Track record</div>
-          </div>
-          <div class="about-mini-stat">
-            <div class="about-mini-stat-n">ZA·ZM·NA</div>
-            <div class="about-mini-stat-l">Countries covered</div>
-          </div>
-        </div>
-        <div class="about-quote">
-          "Our professional service ethics gives you peace of mind — from first document to final certificate."
-        </div>
-      </div>
-    </div>
-    <div class="reveal" style="transition-delay:.12s">
-      <div class="section-tag">About Us</div>
-      <h2 class="section-title">We speak to<br><em>regulators</em> for you.</h2>
-      <p class="section-body">Established in 2019, DATAXLAB has earned its reputation as South Africa's leading certification agency through deep regulatory relationships and meticulous documentation management.</p>
-      <ul class="check-list">
-        <li><span class="check-icon">✓</span>Direct relationships with ICASA, NRCS, ZICTA and CRAN</li>
-        <li><span class="check-icon">✓</span>Complete documentation management — forms populated correctly, every time</li>
-        <li><span class="check-icon">✓</span>Regular meetings with regulators to stay ahead of policy changes</li>
-        <li><span class="check-icon">✓</span>End-to-end process monitoring with proactive status updates</li>
-        <li><span class="check-icon">✓</span>Cross-border coverage through vetted local agents in Zambia and Namibia</li>
-      </ul>
-      <div style="margin-top:40px">
-        <a href="#" class="btn-solid">Register Today <span class="btn-arrow">→</span></a>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- CTA -->
-<section class="cta-section">
-  <div class="cta-wrap reveal">
-    <h2>Ready to get your product <em>approved?</em></h2>
-    <p>Join hundreds of companies who trust Data X Lab to navigate South African and regional regulatory requirements efficiently.</p>
-    <div class="cta-btns">
-      <a href="#" class="btn-solid">Start Your Application <span class="btn-arrow">→</span></a>
-      <a href="#" class="btn-ghost">View Pricing</a>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-wrap">
-    <div class="footer-grid">
-      <div>
-        <div class="logo-mark">
-          <div class="logo-icon" style="width:36px;height:36px;font-size:15px">DX</div>
-          <div class="logo-text">data<span>x</span>lab</div>
+        <!-- PROFILE SECTION -->
+        <div class="dash-section" id="dsec-profile">
+          <div class="section-tag">Account</div>
+          <h2 class="section-title" style="margin-bottom:28px">Your <em>Profile</em></h2>
+          <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r2);padding:32px;max-width:560px;box-shadow:var(--shadow-sm)">
+            <div class="form-row">
+              <div class="form-group"><label>First Name</label><input type="text" id="prof-fname" placeholder="John"></div>
+              <div class="form-group"><label>Last Name</label><input type="text" id="prof-lname" placeholder="Smith"></div>
+            </div>
+            <div class="form-group"><label>Company</label><input type="text" id="prof-company" placeholder="Acme Imports (Pty) Ltd"></div>
+            <div class="form-group"><label>Email</label><input type="email" id="prof-email" placeholder="you@company.co.za"></div>
+            <div class="form-group"><label>Phone</label><input type="tel" id="prof-phone" placeholder="+27 79 000 0000"></div>
+            <div style="border-top:1px solid var(--border);padding-top:20px;margin-top:4px">
+              <div class="form-group"><label>New Password <span style="color:var(--muted);font-size:11px">(leave blank to keep current)</span></label><input type="password" id="prof-pass" placeholder="New password…"></div>
+            </div>
+            <button class="btn-solid" onclick="saveProfile()">Save Changes <span class="btn-arrow">→</span></button>
+          </div>
         </div>
-        <p class="footer-brand-desc">South Africa's leading agency for ICASA type approval, NRCS LOA and regulatory certification. Established 2019.</p>
-      </div>
-      <div class="footer-col">
-        <h6>Services</h6>
-        <ul>
-          <li><a href="#">ICASA Applications</a></li>
-          <li><a href="#">NRCS LOA</a></li>
-          <li><a href="#">Product Testing</a></li>
-          <li><a href="#">Energy Efficiency</a></li>
-          <li><a href="#">ZICTA Certification</a></li>
-          <li><a href="#">CRAN Certification</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h6>Company</h6>
-        <ul>
-          <li><a href="#">About Us</a></li>
-          <li><a href="#">Pricing</a></li>
-          <li><a href="#">Register</a></li>
-          <li><a href="#">Order</a></li>
-          <li><a href="#">Login</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h6>Contact</h6>
-        <ul>
-          <li><a href="tel:+27797010088">+27 79 701 0088</a></li>
-          <li><a href="mailto:sales@dataxlab.co.za">sales@dataxlab.co.za</a></li>
-          <li><a href="#">Mon – Fri: 08:00 – 17:00</a></li>
-        </ul>
+
+        <!-- SUPPORT SECTION -->
+        <div class="dash-section" id="dsec-support">
+          <div class="section-tag">Support</div>
+          <h2 class="section-title" style="margin-bottom:28px">Get <em>Help</em></h2>
+          <div style="display:grid;gap:14px;max-width:600px">
+            <div class="contact-info-card"><h4>📞 Call us directly</h4><p><a href="tel:+27797010088">+27 79 701 0088</a> — Mon–Fri 08:00–17:00 SAST</p></div>
+            <div class="contact-info-card"><h4>✉️ Email support</h4><p><a href="mailto:sales@dataxlab.co.za">sales@dataxlab.co.za</a> — We respond within 1 business day</p></div>
+            <div class="contact-info-card"><h4>❓ FAQ</h4><p>What documents do I need? Typically test reports (EMC, RF, Safety) and product specifications. <a href="#" style="color:var(--blue)" onclick="showPage('contact');return false">Contact us for a full checklist.</a></p></div>
+            <div class="contact-info-card"><h4>📋 New application</h4><p>Ready to submit? <button style="background:none;border:none;color:var(--blue);font-weight:600;cursor:pointer;font-size:13.5px" onclick="openModal('modal-newapp')">Start a new application →</button></p></div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>&copy; 2025 Data X Lab. All rights reserved.</p>
-      <div class="footer-socials">
-        <a href="#">f</a>
-        <a href="#">𝕏</a>
-        <a href="#">in</a>
-        <a href="#">⊕</a>
-      </div>
-    </div>
-  </div>
-</footer>
+  </section>
+</div>
 
 <script>
+/* ═══════════════════════════════════════════
+   DATA X LAB — BACKEND (localStorage-powered)
+   Full client portal with persistent data
+═══════════════════════════════════════════ */
+
+// ─── STORAGE KEYS ───
+const KEYS = {
+  users: 'dxl_users',
+  session: 'dxl_session',
+  apps: 'dxl_apps',
+  theme: 'dxl_theme'
+};
+
+// ─── HELPERS ───
+const store = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+  del: k => localStorage.removeItem(k)
+};
+
+function genRef(prefix) {
+  return prefix + '-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,5).toUpperCase();
+}
+
+// ─── SEED DEMO DATA ───
+function seedDemoData() {
+  const users = store.get(KEYS.users) || {};
+  if (!users['demo@dataxlab.co.za']) {
+    users['demo@dataxlab.co.za'] = {
+      email: 'demo@dataxlab.co.za',
+      password: 'demo123',
+      firstName: 'Demo',
+      lastName: 'User',
+      company: 'Acme Imports (Pty) Ltd',
+      phone: '+27 79 000 0000',
+      createdAt: new Date().toISOString()
+    };
+    store.set(KEYS.users, users);
+  }
+  const apps = store.get(KEYS.apps) || {};
+  const demoKey = 'demo@dataxlab.co.za';
+  if (!apps[demoKey] || apps[demoKey].length === 0) {
+    apps[demoKey] = [
+      {
+        id: 'APP-2025-001', product: 'Smart Wi-Fi Router XR900',
+        type: 'ICASA Type Approval', country: 'South Africa',
+        status: 'Approved', progress: 100,
+        submitted: '2025-03-01', updated: '2025-03-14',
+        notes: 'Standard 5GHz router with dual-band support',
+        timeline: [
+          { label:'Submitted', done:true, date:'1 Mar 2025' },
+          { label:'Documents Vetted', done:true, date:'3 Mar 2025' },
+          { label:'Submitted to ICASA', done:true, date:'5 Mar 2025' },
+          { label:'Certificate Issued', done:true, date:'14 Mar 2025' }
+        ]
+      },
+      {
+        id: 'APP-2025-002', product: 'Smart TV 55" 4K OLED',
+        type: 'NRCS Letter of Authority', country: 'South Africa',
+        status: 'In Review', progress: 55,
+        submitted: '2025-03-22', updated: '2025-04-01',
+        notes: 'Awaiting NRCS secondary review',
+        timeline: [
+          { label:'Submitted', done:true, date:'22 Mar 2025' },
+          { label:'Documents Vetted', done:true, date:'25 Mar 2025' },
+          { label:'Submitted to NRCS', done:true, date:'28 Mar 2025' },
+          { label:'Certificate Issued', done:false, date:'Est. 14 Apr 2025' }
+        ]
+      },
+      {
+        id: 'APP-2025-003', product: 'Portable Bluetooth Speaker BTS200',
+        type: 'Energy Efficiency (SANS941)', country: 'South Africa',
+        status: 'Testing', progress: 35,
+        submitted: '2025-04-02', updated: '2025-04-04',
+        notes: 'Sample sent to SANAS lab — awaiting results',
+        timeline: [
+          { label:'Submitted', done:true, date:'2 Apr 2025' },
+          { label:'Documents Vetted', done:true, date:'3 Apr 2025' },
+          { label:'Lab Testing', done:false, date:'In progress' },
+          { label:'Certificate Issued', done:false, date:'Est. 30 Apr 2025' }
+        ]
+      },
+      {
+        id: 'APP-2025-004', product: 'Industrial IoT Gateway GW-450',
+        type: 'ZICTA Homologation', country: 'Zambia',
+        status: 'Pending', progress: 10,
+        submitted: '2025-04-05', updated: '2025-04-05',
+        notes: 'Awaiting document review',
+        timeline: [
+          { label:'Submitted', done:true, date:'5 Apr 2025' },
+          { label:'Documents Vetted', done:false, date:'Pending' },
+          { label:'Submitted to ZICTA', done:false, date:'TBD' },
+          { label:'Certificate Issued', done:false, date:'TBD' }
+        ]
+      }
+    ];
+    store.set(KEYS.apps, apps);
+  }
+}
+
+// ─── SESSION ───
+let currentUser = null;
+let currentFilter = 'all';
+
+function getSession() {
+  const s = store.get(KEYS.session);
+  if (!s) return null;
+  const users = store.get(KEYS.users) || {};
+  return users[s] || null;
+}
+
+function setSession(email) {
+  store.set(KEYS.session, email);
+  currentUser = getSession();
+}
+
+function clearSession() {
+  store.del(KEYS.session);
+  currentUser = null;
+}
+
+// ─── AUTH ───
+function submitLogin() {
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+  const pass = document.getElementById('login-pass').value;
+  const errEl = document.getElementById('login-error');
+  errEl.classList.remove('show'); errEl.textContent = '';
+
+  if (!email || !pass) { errEl.textContent = 'Please enter your email and password.'; errEl.classList.add('show'); return; }
+
+  const users = store.get(KEYS.users) || {};
+  const user = users[email];
+  if (!user || user.password !== pass) {
+    errEl.textContent = 'Incorrect email or password. Try demo@dataxlab.co.za / demo123';
+    errEl.classList.add('show'); return;
+  }
+
+  setSession(email);
+  showToast('✅', 'Welcome back!', `Hello, ${user.firstName}`);
+  updateNavForAuth();
+  showPage('dashboard');
+}
+
+function submitRegister() {
+  const fname = document.getElementById('reg-fname').value.trim();
+  const lname = document.getElementById('reg-lname').value.trim();
+  const company = document.getElementById('reg-company').value.trim();
+  const email = document.getElementById('reg-email').value.trim().toLowerCase();
+  const pass = document.getElementById('reg-pass').value;
+  const phone = document.getElementById('reg-phone').value.trim();
+  const errEl = document.getElementById('register-error');
+  errEl.classList.remove('show'); errEl.textContent = '';
+
+  if (!fname || !lname || !email || !pass) { errEl.textContent = 'Please fill in all required fields.'; errEl.classList.add('show'); return; }
+  if (pass.length < 6) { errEl.textContent = 'Password must be at least 6 characters.'; errEl.classList.add('show'); return; }
+  if (!/\S+@\S+\.\S+/.test(email)) { errEl.textContent = 'Please enter a valid email address.'; errEl.classList.add('show'); return; }
+
+  const users = store.get(KEYS.users) || {};
+  if (users[email]) { errEl.textContent = 'An account with this email already exists.'; errEl.classList.add('show'); return; }
+
+  users[email] = { email, password: pass, firstName: fname, lastName: lname, company, phone, createdAt: new Date().toISOString() };
+  store.set(KEYS.users, users);
+
+  // init empty apps list
+  const apps = store.get(KEYS.apps) || {};
+  if (!apps[email]) apps[email] = [];
+  store.set(KEYS.apps, apps);
+
+  setSession(email);
+  showToast('🎉', 'Account created!', 'Welcome to Data X Lab');
+  updateNavForAuth();
+  showPage('dashboard');
+}
+
+function logout() {
+  clearSession();
+  updateNavForAuth();
+  showToast('👋', 'Logged out', 'See you next time');
+  showPage('home');
+}
+
+function requireAuth(page) {
+  currentUser = getSession();
+  if (currentUser) { showPage(page === 'tracker' ? 'dashboard' : page); }
+  else { showPage('auth'); }
+}
+
+function submitReset() {
+  const email = document.getElementById('reset-email').value.trim();
+  if (!email) return;
+  closeModal('modal-reset');
+  showToast('📧', 'Reset link sent', 'Check your inbox (demo mode — no email sent)');
+}
+
+// ─── NAV AUTH STATE ───
+function updateNavForAuth() {
+  currentUser = getSession();
+  const authLi = document.getElementById('nav-auth-li');
+  const trackerBtn = document.getElementById('nav-tracker');
+  const mobileAuthBtn = document.getElementById('mobile-auth-btn');
+  const notifDot = document.getElementById('notif-dot');
+
+  if (currentUser) {
+    const initials = (currentUser.firstName[0] + currentUser.lastName[0]).toUpperCase();
+    authLi.innerHTML = `
+      <button onclick="showPage('dashboard')" class="nav-user-btn">
+        <div class="nav-user-avatar">${initials}</div>
+        ${currentUser.firstName}
+      </button>`;
+    if (mobileAuthBtn) { mobileAuthBtn.textContent = `👤 ${currentUser.firstName} — Dashboard`; mobileAuthBtn.onclick = () => { showPage('dashboard'); closeMobile(); }; }
+
+    // Check for pending apps
+    const apps = getUserApps();
+    const hasActive = apps.some(a => a.status !== 'Approved');
+    notifDot.style.display = hasActive ? 'block' : 'none';
+  } else {
+    authLi.innerHTML = `<li><button onclick="showPage('auth')" class="nav-cta" id="nav-auth-btn">Login</button></li>`;
+    if (mobileAuthBtn) { mobileAuthBtn.textContent = 'Login / Register'; mobileAuthBtn.onclick = () => { showPage('auth'); closeMobile(); }; }
+    notifDot.style.display = 'none';
+  }
+}
+
+// ─── USER APPS ───
+function getUserApps() {
+  if (!currentUser) return [];
+  const apps = store.get(KEYS.apps) || {};
+  return apps[currentUser.email] || [];
+}
+
+function saveUserApps(apps) {
+  if (!currentUser) return;
+  const all = store.get(KEYS.apps) || {};
+  all[currentUser.email] = apps;
+  store.set(KEYS.apps, all);
+}
+
+// ─── TRACKER ───
+function renderTracker() {
+  const apps = getUserApps();
+  const search = (document.getElementById('tracker-search')?.value || '').toLowerCase();
+
+  // Summary
+  const summary = document.getElementById('tracker-summary');
+  if (summary) {
+    const counts = { all: apps.length, 'In Review': 0, Testing: 0, Approved: 0, Pending: 0 };
+    apps.forEach(a => { if (counts[a.status] !== undefined) counts[a.status]++; });
+    summary.innerHTML = `
+      <div class="tracker-sum-card c-all"><div class="num">${counts.all}</div><div class="lbl">Total</div></div>
+      <div class="tracker-sum-card c-review"><div class="num">${counts['In Review']}</div><div class="lbl">In Review</div></div>
+      <div class="tracker-sum-card c-testing"><div class="num">${counts.Testing}</div><div class="lbl">Testing</div></div>
+      <div class="tracker-sum-card c-approved"><div class="num">${counts.Approved}</div><div class="lbl">Approved</div></div>
+      <div class="tracker-sum-card c-pending"><div class="num">${counts.Pending}</div><div class="lbl">Pending</div></div>
+    `;
+  }
+
+  // Filter
+  let filtered = apps;
+  if (currentFilter !== 'all') filtered = apps.filter(a => a.status === currentFilter);
+  if (search) filtered = filtered.filter(a => a.product.toLowerCase().includes(search) || a.id.toLowerCase().includes(search));
+
+  const tbody = document.getElementById('app-table-body');
+  if (!tbody) return;
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📭</div><h4>No applications found</h4><p>${apps.length === 0 ? 'Submit your first application to get started.' : 'Try adjusting your search or filter.'}</p></div>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(app => {
+    const badge = statusBadge(app.status);
+    const barColor = progressColor(app.status);
+    return `
+      <div class="app-row" onclick="openAppDetail('${app.id}')">
+        <div class="app-name-cell" style="flex-direction:column;align-items:flex-start;gap:0">
+          <div class="app-name">${escHtml(app.product)}</div>
+          <div class="app-ref">${app.id}</div>
+        </div>
+        <div><span style="font-size:12.5px;background:var(--surface2);border:1px solid var(--border);padding:3px 8px;border-radius:7px;color:var(--muted);font-weight:500">${escHtml(app.type)}</span></div>
+        <div class="progress-bar-wrap" style="display:flex;flex-direction:column;gap:4px;width:100%">
+          <div class="progress-pct">${app.progress}%</div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${app.progress}%;background:${barColor}"></div></div>
+        </div>
+        <div style="font-size:12.5px">${escHtml(app.country)}</div>
+        <div>${badge}</div>
+        <div class="row-btns" style="display:flex;gap:5px;flex-wrap:nowrap">
+          <button class="row-btn" onclick="event.stopPropagation();openAppDetail('${app.id}')">View</button>
+          <button class="row-btn danger" onclick="event.stopPropagation();deleteApp('${app.id}')">✕</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function setFilter(f) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+  renderTracker();
+}
+
+function statusBadge(s) {
+  const map = { 'Approved':'badge-green','In Review':'badge-blue','Testing':'badge-gold','Pending':'badge-muted' };
+  return `<span class="badge ${map[s]||'badge-muted'}">${s}</span>`;
+}
+function progressColor(s) {
+  const map = { 'Approved':'var(--green)','In Review':'var(--blue)','Testing':'var(--gold)','Pending':'var(--muted)' };
+  return map[s] || 'var(--muted)';
+}
+
+// ─── APP DETAIL ───
+function openAppDetail(id) {
+  const apps = getUserApps();
+  const app = apps.find(a => a.id === id);
+  if (!app) return;
+
+  document.getElementById('md-name').textContent = app.product;
+  document.getElementById('md-ref').textContent = `Reference: ${app.id} · Submitted ${app.submitted}`;
+
+  document.getElementById('md-grid').innerHTML = `
+    <div class="modal-detail-item"><label>Service Type</label><span>${escHtml(app.type)}</span></div>
+    <div class="modal-detail-item"><label>Country</label><span>${escHtml(app.country)}</span></div>
+    <div class="modal-detail-item"><label>Status</label><span>${statusBadge(app.status)}</span></div>
+    <div class="modal-detail-item"><label>Progress</label><span>${app.progress}% complete</span></div>
+    <div class="modal-detail-item" style="grid-column:1/-1"><label>Notes</label><span style="font-weight:400;font-size:13px;color:var(--muted)">${escHtml(app.notes||'—')}</span></div>
+  `;
+
+  const timelineEl = document.getElementById('md-timeline');
+  timelineEl.innerHTML = app.timeline.map((t, i) => {
+    const isLast = i === app.timeline.length - 1;
+    const isActive = !t.done && (i === 0 || app.timeline[i-1].done);
+    const cls = t.done ? 'done' : (isActive ? 'curr' : 'pend');
+    const icon = t.done ? '✓' : (isActive ? '…' : '○');
+    return `
+      <div class="timeline-item">
+        <div class="timeline-dot ${cls}">${icon}</div>
+        <div class="timeline-content">
+          <strong>${escHtml(t.label)}</strong>
+          <span>${escHtml(t.date)}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const dlBtn = document.getElementById('md-download-btn');
+  if (app.status === 'Approved') {
+    dlBtn.style.display = 'inline-flex';
+    dlBtn.onclick = () => { showToast('📄','Certificate ready','Download started (demo)'); };
+  } else {
+    dlBtn.style.display = 'none';
+  }
+
+  openModal('modal-detail');
+}
+
+function deleteApp(id) {
+  if (!confirm('Remove this application from your tracker?')) return;
+  let apps = getUserApps();
+  apps = apps.filter(a => a.id !== id);
+  saveUserApps(apps);
+  renderTracker();
+  showToast('🗑️', 'Removed', 'Application removed from tracker');
+}
+
+// ─── NEW APPLICATION ───
+function submitNewApp() {
+  const product = document.getElementById('na-product').value.trim();
+  const type = document.getElementById('na-type').value;
+  const country = document.getElementById('na-country').value;
+  const notes = document.getElementById('na-notes').value.trim();
+  const errEl = document.getElementById('na-error');
+  errEl.style.display = 'none';
+
+  if (!product) { errEl.textContent = 'Please enter the product name.'; errEl.style.display='block'; return; }
+  if (!type) { errEl.textContent = 'Please select a service type.'; errEl.style.display='block'; return; }
+
+  const newApp = {
+    id: genRef('APP'),
+    product, type, country,
+    status: 'Pending', progress: 5,
+    submitted: new Date().toISOString().split('T')[0],
+    updated: new Date().toISOString().split('T')[0],
+    notes: notes || '',
+    timeline: [
+      { label:'Submitted', done:true, date:new Date().toLocaleDateString('en-ZA') },
+      { label:'Documents Vetted', done:false, date:'Pending' },
+      { label:'Regulatory Submission', done:false, date:'TBD' },
+      { label:'Certificate Issued', done:false, date:'TBD' }
+    ]
+  };
+
+  const apps = getUserApps();
+  apps.unshift(newApp);
+  saveUserApps(apps);
+
+  // Reset form
+  ['na-product','na-type','na-country','na-notes'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = el.tagName === 'SELECT' ? el.options[0].value : '';
+  });
+
+  closeModal('modal-newapp');
+  switchDash('tracker');
+  renderTracker();
+  showToast('✅', 'Application submitted!', `${product} — ref ${newApp.id}`);
+}
+
+// ─── PROFILE ───
+function loadProfileForm() {
+  if (!currentUser) return;
+  document.getElementById('prof-fname').value = currentUser.firstName || '';
+  document.getElementById('prof-lname').value = currentUser.lastName || '';
+  document.getElementById('prof-company').value = currentUser.company || '';
+  document.getElementById('prof-email').value = currentUser.email || '';
+  document.getElementById('prof-phone').value = currentUser.phone || '';
+  document.getElementById('prof-pass').value = '';
+}
+
+function saveProfile() {
+  if (!currentUser) return;
+  const users = store.get(KEYS.users) || {};
+  const user = users[currentUser.email];
+  user.firstName = document.getElementById('prof-fname').value.trim() || user.firstName;
+  user.lastName = document.getElementById('prof-lname').value.trim() || user.lastName;
+  user.company = document.getElementById('prof-company').value.trim();
+  user.phone = document.getElementById('prof-phone').value.trim();
+  const newPass = document.getElementById('prof-pass').value;
+  if (newPass.length >= 6) user.password = newPass;
+  store.set(KEYS.users, users);
+  currentUser = user;
+  updateDashHeader();
+  showToast('✅', 'Profile saved', 'Your changes have been saved');
+}
+
+function updateDashHeader() {
+  if (!currentUser) return;
+  const initials = (currentUser.firstName[0] + currentUser.lastName[0]).toUpperCase();
+  const avatar = document.getElementById('dash-avatar-initials');
+  if (avatar) avatar.textContent = initials;
+  const uname = document.getElementById('dash-uname');
+  if (uname) uname.textContent = `${currentUser.firstName} ${currentUser.lastName}`;
+  const uemail = document.getElementById('dash-uemail');
+  if (uemail) uemail.textContent = currentUser.email;
+}
+
+// ─── CONTACT FORM ───
+function submitContact() {
+  const fname = document.getElementById('cf-fname').value.trim();
+  const lname = document.getElementById('cf-lname').value.trim();
+  const email = document.getElementById('cf-email').value.trim();
+  if (!fname || !lname || !email) {
+    showToast('⚠️', 'Missing fields', 'Please fill in all required fields');
+    return;
+  }
+
+  // Save enquiry
+  const enquiries = store.get('dxl_enquiries') || [];
+  enquiries.push({ fname, lname, email, company: document.getElementById('cf-company').value, phone: document.getElementById('cf-phone').value, service: document.getElementById('cf-service').value, message: document.getElementById('cf-message').value, sentAt: new Date().toISOString() });
+  store.set('dxl_enquiries', enquiries);
+
+  document.getElementById('contact-form-body').style.display = 'none';
+  document.getElementById('contact-success').style.display = 'block';
+}
+
+function resetContact() {
+  document.getElementById('contact-form-body').style.display = 'block';
+  document.getElementById('contact-success').style.display = 'none';
+  ['cf-fname','cf-lname','cf-company','cf-email','cf-phone','cf-service','cf-message'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
+// ─── DASHBOARD NAVIGATION ───
+function switchDash(sec) {
+  document.querySelectorAll('.dash-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.dash-nav-item').forEach(b => b.classList.toggle('active', b.dataset.dsec === sec));
+  const el = document.getElementById('dsec-' + sec);
+  if (el) el.classList.add('active');
+  if (sec === 'tracker') renderTracker();
+  if (sec === 'profile') loadProfileForm();
+}
+
+// ─── PAGE ROUTING ───
+function showPage(id) {
+  // Auth check for dashboard
+  if (id === 'dashboard' || id === 'tracker') {
+    currentUser = getSession();
+    if (!currentUser) { showPage('auth'); return; }
+  }
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById('page-' + id);
+  if (pg) { pg.classList.add('active'); window.scrollTo(0, 0); }
+
+  // Update nav highlights
+  const navMap = { home:'nav-home', pricing:'nav-pricing', contact:'nav-contact', auth:'nav-auth-btn', dashboard:'nav-tracker' };
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active-nav'));
+  const activeBtn = document.getElementById(navMap[id]);
+  if (activeBtn) activeBtn.classList.add('active-nav');
+
+  // Dashboard setup
+  if (id === 'dashboard') {
+    currentUser = getSession();
+    updateDashHeader();
+    switchDash('tracker');
+    updateNavForAuth();
+  }
+
+  // Re-run reveal on new page
+  setTimeout(initReveal, 50);
+}
+
+function navToSection(id) {
+  const currentPage = document.querySelector('.page.active');
+  if (currentPage && currentPage.id !== 'page-home') { showPage('home'); setTimeout(() => scrollToId(id), 120); }
+  else { scrollToId(id); }
+}
+
+function scrollToId(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ─── AUTH TABS ───
+function switchAuthTab(tab) {
+  document.getElementById('auth-login').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('auth-register').style.display = tab === 'register' ? 'block' : 'none';
+  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+}
+
+// ─── MODAL ───
+function openModal(id) {
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('open'); document.body.style.overflow = 'hidden'; }
+}
+function closeModal(id) {
+  const el = document.getElementById(id);
+  if (el) { el.classList.remove('open'); document.body.style.overflow = ''; }
+}
+// Click outside to close
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(overlay.id); });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id));
+});
+
+// ─── TOAST ───
+let toastTimer;
+function showToast(icon, title, msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-icon').textContent = icon;
+  document.getElementById('toast-title').textContent = title;
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3800);
+}
+
+// ─── THEME ───
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const newTheme = isDark ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', newTheme);
+  store.set(KEYS.theme, newTheme);
+  updateThemeUI(newTheme);
+}
+
+function updateThemeUI(theme) {
+  const isDark = theme === 'dark';
+  const lbl = document.getElementById('toggle-lbl');
+  if (lbl) lbl.textContent = isDark ? '🌙' : '☀️';
+  const mBtn = document.getElementById('mobile-theme-btn');
+  if (mBtn) mBtn.textContent = isDark ? '☀️ Switch to Light Mode' : '🌙 Switch to Dark Mode';
+}
+
+function loadTheme() {
+  const saved = store.get(KEYS.theme) || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  updateThemeUI(saved);
+}
+
+// ─── MOBILE MENU ───
+function toggleMobile() {
+  const m = document.getElementById('mobile-menu');
+  const btn = document.getElementById('mobile-btn');
+  const open = m.classList.toggle('open');
+  btn.textContent = open ? '✕' : '☰';
+  btn.setAttribute('aria-expanded', open);
+}
+function closeMobile() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('mobile-btn').textContent = '☰';
+}
+
+// ─── REVEAL ───
+function initReveal() {
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
-  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  }, { threshold: 0.07, rootMargin: '0px 0px -36px 0px' });
+  document.querySelectorAll('.reveal:not(.in)').forEach(el => obs.observe(el));
+}
+
+// ─── UTIL ───
+function escHtml(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ─── INIT ───
+document.addEventListener('DOMContentLoaded', () => {
+  seedDemoData();
+  loadTheme();
+  currentUser = getSession();
+  updateNavForAuth();
+  initReveal();
+
+  // Redirect if already logged in and on auth page
+  if (currentUser) {
+    // Keep on whatever page they were on
+  }
+});
 </script>
 </body>
 </html>
