@@ -25,6 +25,8 @@
       --gold:        #e8a500;
       --green:       #00a86b;
       --red:         #e03e3e;
+      --wa:          #25d366;
+      --wa-dim:      rgba(37,211,102,.1);
 
       /* LIGHT THEME */
       --bg:          #f5f6fa;
@@ -108,14 +110,24 @@
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
     .topbar-social { display: flex; gap: 6px; }
-    .topbar-social a {
-      width: 26px; height: 26px; border-radius: 6px;
-      border: 1px solid rgba(255,255,255,.15);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 11px; font-weight: 700; color: rgba(255,255,255,.5);
+    .topbar-wa-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 28px; padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(37,211,102,.4);
+      background: rgba(37,211,102,.1);
+      color: #4ddd88;
+      font-size: 12px; font-weight: 600;
+      text-decoration: none;
       transition: all .2s;
+      white-space: nowrap;
     }
-    .topbar-social a:hover { color: #fff; border-color: rgba(255,255,255,.4); }
+    .topbar-wa-btn:hover {
+      background: rgba(37,211,102,.2);
+      border-color: rgba(37,211,102,.65);
+      color: #6ee8a0;
+    }
+    .topbar-wa-btn svg { flex-shrink: 0; }
     .topbar-contact { display: flex; gap: 20px; font-size: 12px; color: var(--topbar-text); flex-wrap: wrap; }
     .topbar-contact span { display: flex; align-items: center; gap: 5px; }
     .topbar-contact a { color: inherit; }
@@ -813,8 +825,26 @@
     .footer-bottom { border-top: 1px solid var(--border); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
     .footer-bottom p { font-size: 12.5px; color: var(--muted); }
     .footer-socials { display: flex; gap: 7px; }
-    .footer-socials a { width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid var(--border); color: var(--muted); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; transition: all .2s; }
-    .footer-socials a:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-dim); }
+    /* WhatsApp button in footer */
+    .footer-wa-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      height: 34px; padding: 0 14px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(37,211,102,.3);
+      background: rgba(37,211,102,.07);
+      color: #25d366;
+      font-size: 12.5px; font-weight: 600;
+      text-decoration: none;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+    .footer-wa-btn:hover {
+      background: rgba(37,211,102,.15);
+      border-color: rgba(37,211,102,.55);
+      color: #1fba58;
+      transform: translateY(-1px);
+    }
+    .footer-wa-btn svg { flex-shrink: 0; }
 
     /* ═══════ REVEAL ═══════ */
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
@@ -947,9 +977,13 @@
 <div class="topbar">
   <div class="topbar-wrap">
     <div class="topbar-social">
-      <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">f</a>
-      <a href="https://x.com" target="_blank" rel="noopener" aria-label="X / Twitter">𝕏</a>
-      <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+      <!-- WhatsApp button replacing social media links -->
+      <a href="https://wa.me/27797010088" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="topbar-wa-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="color:#25d366">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        WhatsApp Us
+      </a>
     </div>
     <div class="topbar-contact">
       <span><span class="tdot"></span><a href="tel:+27797010088">+27 79 701 0088</a></span>
@@ -1192,9 +1226,13 @@
       <div class="footer-bottom">
         <p>© 2025 Data X Lab. All rights reserved.</p>
         <div class="footer-socials">
-          <a href="https://facebook.com" target="_blank" rel="noopener">f</a>
-          <a href="https://x.com" target="_blank" rel="noopener">𝕏</a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener">in</a>
+          <!-- WhatsApp button replacing social media links -->
+          <a href="https://wa.me/27797010088" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="footer-wa-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            WhatsApp Us
+          </a>
         </div>
       </div>
     </div>
@@ -1216,7 +1254,7 @@
         <div class="pricing-tier">Starter</div>
         <div class="pricing-name">Single Cert</div>
         <div class="pricing-desc">Perfect for one-off product approvals. Full-service management from submission to certificate.</div>
-        <div class="pricing-price"><strong>Starting from</strong><em>R 2 500</em> per application</div>
+        <div class="pricing-price"><strong>Starting from</strong><em>USD 2 500</em> per application</div>
         <ul class="pricing-features">
           <li>One certification application</li>
           <li>Document vetting &amp; preparation</li>
@@ -1230,7 +1268,7 @@
         <div class="pricing-tier">Professional</div>
         <div class="pricing-name">Bundle</div>
         <div class="pricing-desc">Our most popular option for importers needing ICASA + NRCS together, or multi-country coverage.</div>
-        <div class="pricing-price"><strong>Starting from</strong><em>R 4 500</em> per bundle</div>
+        <div class="pricing-price"><strong>Starting from</strong><em>USD 4 500</em> per bundle</div>
         <ul class="pricing-features">
           <li>Two certifications (e.g. ICASA + NRCS)</li>
           <li>Priority document review</li>
@@ -1278,6 +1316,10 @@
       <div class="contact-info reveal">
         <div class="contact-info-card"><h4>📞 Phone</h4><p><a href="tel:+27797010088">+27 79 701 0088</a></p></div>
         <div class="contact-info-card"><h4>✉️ Email</h4><p><a href="mailto:sales@dataxlab.co.za">sales@dataxlab.co.za</a></p></div>
+        <div class="contact-info-card">
+          <h4>💬 WhatsApp</h4>
+          <p><a href="https://wa.me/27797010088" target="_blank" rel="noopener" style="color:var(--wa);font-weight:600">Chat with us on WhatsApp →</a></p>
+        </div>
         <div class="contact-info-card"><h4>🕐 Office Hours</h4><p>Monday – Friday<br>08:00 – 17:00 SAST</p></div>
         <div class="contact-info-card"><h4>🌍 Countries Served</h4><p>South Africa · Zambia · Namibia<br><span style="color:var(--muted);font-size:12.5px">ICASA · NRCS · ZICTA · CRAN</span></p></div>
         <div class="contact-info-card"><h4>📍 Regulatory Bodies</h4><p style="font-size:12.5px">ICASA · NRCS · ZICTA (Zambia) · CRAN (Namibia)<br><span style="color:var(--muted)">All submissions handled in-house</span></p></div>
@@ -1453,6 +1495,7 @@
           <div style="display:grid;gap:14px;max-width:600px">
             <div class="contact-info-card"><h4>📞 Call us directly</h4><p><a href="tel:+27797010088">+27 79 701 0088</a> — Mon–Fri 08:00–17:00 SAST</p></div>
             <div class="contact-info-card"><h4>✉️ Email support</h4><p><a href="mailto:sales@dataxlab.co.za">sales@dataxlab.co.za</a> — We respond within 1 business day</p></div>
+            <div class="contact-info-card"><h4>💬 WhatsApp</h4><p><a href="https://wa.me/27797010088" target="_blank" rel="noopener" style="color:var(--wa);font-weight:600">Chat with us on WhatsApp →</a> — Quick queries welcome</p></div>
             <div class="contact-info-card"><h4>❓ FAQ</h4><p>What documents do I need? Typically test reports (EMC, RF, Safety) and product specifications. <a href="#" style="color:var(--blue)" onclick="showPage('contact');return false">Contact us for a full checklist.</a></p></div>
             <div class="contact-info-card"><h4>📋 New application</h4><p>Ready to submit? <button style="background:none;border:none;color:var(--blue);font-weight:600;cursor:pointer;font-size:13.5px" onclick="openModal('modal-newapp')">Start a new application →</button></p></div>
           </div>
@@ -1626,7 +1669,6 @@ function submitRegister() {
   users[email] = { email, password: pass, firstName: fname, lastName: lname, company, phone, createdAt: new Date().toISOString() };
   store.set(KEYS.users, users);
 
-  // init empty apps list
   const apps = store.get(KEYS.apps) || {};
   if (!apps[email]) apps[email] = [];
   store.set(KEYS.apps, apps);
@@ -1661,7 +1703,6 @@ function submitReset() {
 function updateNavForAuth() {
   currentUser = getSession();
   const authLi = document.getElementById('nav-auth-li');
-  const trackerBtn = document.getElementById('nav-tracker');
   const mobileAuthBtn = document.getElementById('mobile-auth-btn');
   const notifDot = document.getElementById('notif-dot');
 
@@ -1674,7 +1715,6 @@ function updateNavForAuth() {
       </button>`;
     if (mobileAuthBtn) { mobileAuthBtn.textContent = `👤 ${currentUser.firstName} — Dashboard`; mobileAuthBtn.onclick = () => { showPage('dashboard'); closeMobile(); }; }
 
-    // Check for pending apps
     const apps = getUserApps();
     const hasActive = apps.some(a => a.status !== 'Approved');
     notifDot.style.display = hasActive ? 'block' : 'none';
@@ -1704,7 +1744,6 @@ function renderTracker() {
   const apps = getUserApps();
   const search = (document.getElementById('tracker-search')?.value || '').toLowerCase();
 
-  // Summary
   const summary = document.getElementById('tracker-summary');
   if (summary) {
     const counts = { all: apps.length, 'In Review': 0, Testing: 0, Approved: 0, Pending: 0 };
@@ -1718,7 +1757,6 @@ function renderTracker() {
     `;
   }
 
-  // Filter
   let filtered = apps;
   if (currentFilter !== 'all') filtered = apps.filter(a => a.status === currentFilter);
   if (search) filtered = filtered.filter(a => a.product.toLowerCase().includes(search) || a.id.toLowerCase().includes(search));
@@ -1790,7 +1828,6 @@ function openAppDetail(id) {
 
   const timelineEl = document.getElementById('md-timeline');
   timelineEl.innerHTML = app.timeline.map((t, i) => {
-    const isLast = i === app.timeline.length - 1;
     const isActive = !t.done && (i === 0 || app.timeline[i-1].done);
     const cls = t.done ? 'done' : (isActive ? 'curr' : 'pend');
     const icon = t.done ? '✓' : (isActive ? '…' : '○');
@@ -1856,7 +1893,6 @@ function submitNewApp() {
   apps.unshift(newApp);
   saveUserApps(apps);
 
-  // Reset form
   ['na-product','na-type','na-country','na-notes'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.value = el.tagName === 'SELECT' ? el.options[0].value : '';
@@ -1916,7 +1952,6 @@ function submitContact() {
     return;
   }
 
-  // Save enquiry
   const enquiries = store.get('dxl_enquiries') || [];
   enquiries.push({ fname, lname, email, company: document.getElementById('cf-company').value, phone: document.getElementById('cf-phone').value, service: document.getElementById('cf-service').value, message: document.getElementById('cf-message').value, sentAt: new Date().toISOString() });
   store.set('dxl_enquiries', enquiries);
@@ -1946,7 +1981,6 @@ function switchDash(sec) {
 
 // ─── PAGE ROUTING ───
 function showPage(id) {
-  // Auth check for dashboard
   if (id === 'dashboard' || id === 'tracker') {
     currentUser = getSession();
     if (!currentUser) { showPage('auth'); return; }
@@ -1956,13 +1990,11 @@ function showPage(id) {
   const pg = document.getElementById('page-' + id);
   if (pg) { pg.classList.add('active'); window.scrollTo(0, 0); }
 
-  // Update nav highlights
   const navMap = { home:'nav-home', pricing:'nav-pricing', contact:'nav-contact', auth:'nav-auth-btn', dashboard:'nav-tracker' };
   document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active-nav'));
   const activeBtn = document.getElementById(navMap[id]);
   if (activeBtn) activeBtn.classList.add('active-nav');
 
-  // Dashboard setup
   if (id === 'dashboard') {
     currentUser = getSession();
     updateDashHeader();
@@ -1970,7 +2002,6 @@ function showPage(id) {
     updateNavForAuth();
   }
 
-  // Re-run reveal on new page
   setTimeout(initReveal, 50);
 }
 
@@ -2002,7 +2033,6 @@ function closeModal(id) {
   const el = document.getElementById(id);
   if (el) { el.classList.remove('open'); document.body.style.overflow = ''; }
 }
-// Click outside to close
 document.querySelectorAll('.modal-overlay').forEach(overlay => {
   overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(overlay.id); });
 });
@@ -2078,11 +2108,6 @@ document.addEventListener('DOMContentLoaded', () => {
   currentUser = getSession();
   updateNavForAuth();
   initReveal();
-
-  // Redirect if already logged in and on auth page
-  if (currentUser) {
-    // Keep on whatever page they were on
-  }
 });
 </script>
 </body>
